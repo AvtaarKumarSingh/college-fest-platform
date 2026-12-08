@@ -143,6 +143,7 @@ export default function EventsPage() {
   const [viewMode, setViewMode] = useState<"carousel" | "grid">("carousel");
   const [searchQuery, setSearchQuery] = useState("");
   const [dayFilter, setDayFilter] = useState<string>("ALL");
+  const [clubFilter, setClubFilter] = useState<string>("ALL");
 
   const swiperRef = useRef<SwiperInstance | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -173,7 +174,8 @@ export default function EventsPage() {
       ev.club.toLowerCase().includes(searchQuery.toLowerCase()) ||
       ev.category.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesDay = dayFilter === "ALL" || ev.day.startsWith(dayFilter);
-    return matchesSearch && matchesDay;
+    const matchesClub = clubFilter === "ALL" || ev.club === clubFilter;
+    return matchesSearch && matchesDay && matchesClub;
   });
 
   return (
@@ -185,7 +187,7 @@ export default function EventsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-inria uppercase tracking-[0.22em] text-[#fffabe]">
             <Sparkles className="w-4 h-4 text-[#fb229e]" />
-            <span>IGNITIA 2026 • {ALL_EVENTS.length} Cultural Experiences</span>
+            <span>IGNITIA 2027 • {ALL_EVENTS.length} Cultural Experiences</span>
           </div>
 
           <div className="flex max-w-full items-center gap-1 self-start sm:self-auto bg-black/50 backdrop-blur-md p-1 rounded-full border border-white/15">
@@ -478,7 +480,7 @@ export default function EventsPage() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by event name, club (Synergy, Inquizzitive, Kalaam...), or category..."
+                  placeholder="Search by event name, club (Disha, Algo, Baston, Energy, Navrang, Prayas), or category..."
                   className="input-field w-full pl-11 pr-4 py-3 text-sm font-inria"
                 />
               </div>
@@ -501,8 +503,25 @@ export default function EventsPage() {
               </div>
             </div>
 
+            <div className="flex flex-wrap items-center gap-2">
+              {["ALL", "Disha Club", "Algo Club", "Baston Club", "Energy Club", "Navrang Club", "Prayas Club"].map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setClubFilter(c)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-inria font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    clubFilter === c
+                      ? "bg-[#fb229e] text-white"
+                      : "bg-white/10 text-white/75 hover:text-white"
+                  }`}
+                >
+                  {c === "ALL" ? "All Clubs" : c}
+                </button>
+              ))}
+            </div>
+
             <p className="text-sm text-white/60" role="status">{filteredGridEvents.length} experiences found</p>
-            {filteredGridEvents.length === 0 && <div className="py-16 text-center"><p className="text-lg text-white/80">No events match your search.</p><button type="button" className="mt-4 text-sm text-[#e9d8b5] underline underline-offset-4" onClick={() => { setSearchQuery(""); setDayFilter("ALL"); }}>Clear filters</button></div>}
+            {filteredGridEvents.length === 0 && <div className="py-16 text-center"><p className="text-lg text-white/80">No events match your search.</p><button type="button" className="mt-4 text-sm text-[#e9d8b5] underline underline-offset-4" onClick={() => { setSearchQuery(""); setDayFilter("ALL"); setClubFilter("ALL"); }}>Clear filters</button></div>}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredGridEvents.map((ev) => (
                 <TiltCard key={ev.id} className="h-full">

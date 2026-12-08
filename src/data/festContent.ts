@@ -166,7 +166,7 @@ export const OVERSIZED_PRODUCTS: MerchProduct[] = [
     numericPrice: 449,
     fit: "Oversized Fit",
     badge: "Limited Drop",
-    description: "240 GSM relaxed street-cut tee inspired by Odisha's grandest Carnival of Colors.",
+    description: "240 GSM relaxed street-cut tee inspired by PSIT Kanpur's grandest Carnival of Colors.",
     image:
       "https://lh7-rt.googleusercontent.com/formsz/AN7BsVDfYeE0qtjRAzI7wbEgMA6oDlz_Ae9UIwjX1143iEiktSpOwGnQNAhi03JjbSNYM0E4YiQTW4iBlmw5q6eaRFY1kbK2GGGxF6rK-s1PouLH2lQCZF0_XOp1PW2WR1iAcgSOeBYGWYzAwdtrYUqYvqiEiDxu2JG-doRLIpBKfhB9057HFb_JiaTUfS0TacXfzEGA337mvwRmz8Hj=w1600?key=Z6rkVmqxgbLbKlqcvGyakw",
   },
@@ -184,15 +184,15 @@ export const ORDER_LINK =
 export interface FAQItem {
   question: string;
   answer: string;
-  category: "Registration" | "Accommodation" | "Events & Pro Shows" | "NITRIMUN";
+  category: "Registration" | "Accommodation" | "Events & Pro Shows" | "EACE 2027";
 }
 
 export const FAQ_ITEMS: FAQItem[] = [
   {
     category: "Registration",
-    question: "Are there any registration fees for participating in IGNITIA 2026 Events?",
+    question: "Are there any registration fees for participating in IGNITIA 2027 Events?",
     answer:
-      "Yes, external college students pay a one-time fest registration pass fee (₹799 Base Pass or ₹999 Pass + Hostel Accommodation), which grants access to all competitions, exhibitions, workshops, and evening Pro Shows across all 3 days. Registration for NIT Rourkela students with a valid institute ID is completely free.",
+      "Yes, external college students pay a one-time fest registration pass fee (₹799 Base Pass or ₹999 Pass + Hostel Accommodation), which grants access to all competitions, exhibitions, workshops, and evening Pro Shows across all 3 days. Registration for PSIT Kanpur students with a valid institute ID is completely free.",
   },
   {
     category: "Registration",
@@ -202,7 +202,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     category: "Registration",
-    question: "How do I receive my IGNITIA 2026 Fest Pass after payment?",
+    question: "How do I receive my IGNITIA 2027 Fest Pass after payment?",
     answer:
       "Immediately upon completing registration and verification, your unique QR-coded Digital Fest Pass (NU26-XXXX) is generated on the confirmation screen and sent to your registered Gmail address. Present this QR code along with your physical college ID card at the SAC Registration Desk upon arrival.",
   },
@@ -210,13 +210,13 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: "Accommodation",
     question: "Is on-campus hostel accommodation provided for outstation participants?",
     answer:
-      "Yes! Outstation participants who opt for accommodation during registration are allotted secure separate boys' and girls' hostel facilities inside the NIT Rourkela campus, complete with mattresses, 24/7 security, and easy access to campus food courts and mess halls.",
+      "Yes! Outstation participants who opt for accommodation during registration are allotted secure separate boys' and girls' hostel facilities inside the PSIT Kanpur campus, complete with mattresses, 24/7 security, and easy access to campus food courts and mess halls.",
   },
   {
     category: "Accommodation",
-    question: "How do I reach the NIT Rourkela campus?",
+    question: "How do I reach the PSIT Kanpur campus?",
     answer:
-      "NIT Rourkela is located ~7 km from Rourkela Junction Railway Station (well connected on the Howrah–Mumbai main line). Auto-rickshaws, Mo Bus services, and fest shuttle cabs run directly from Rourkela Railway Station to the NITR Main Gate. The nearest airports are Jharsuguda (VEJH, ~125 km) and Ranchi / Bhubaneswar.",
+      "PSIT Kanpur is located along the Kanpur–Agra–Delhi Highway (NH-19) in Bhauti, Kanpur, easily accessible from Kanpur Central Railway Station and Kanpur Airport via cabs, auto-rickshaws, and city buses.",
   },
   {
     category: "Events & Pro Shows",
@@ -234,17 +234,17 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: "Events & Pro Shows",
     question: "Are certificates and cash prizes awarded to winners?",
     answer:
-      "Yes! IGNITIA 2026 features a combined prize pool & goodies worth ₹10,00,000+, along with official SAC NIT Rourkela merit and participation certificates for finalists and winners.",
+      "Yes! IGNITIA 2027 features a combined prize pool & goodies worth ₹10,00,000+, along with official PSIT Kanpur merit and participation certificates for finalists and winners.",
   },
   {
-    category: "NITRIMUN",
-    question: "If I register for NITRIMUN, do I need a separate IGNITIA pass?",
+    category: "EACE 2027",
+    question: "If I register for EACE 2027, do I need a separate IGNITIA pass?",
     answer:
-      "No! Registering as a delegate for NITRIMUN 2026 automatically grants you full complimentary access to IGNITIA 2026 evening Pro Shows and cultural showcases—you do not need to purchase a separate fest pass.",
+      "No! Registering as a delegate for EACE 2027 automatically grants you full complimentary access to IGNITIA 2027 evening Pro Shows and cultural showcases—you do not need to purchase a separate fest pass.",
   },
   {
-    category: "NITRIMUN",
-    question: "Are school students eligible to participate in NITRIMUN 2026?",
+    category: "EACE 2027",
+    question: "Are school students eligible to participate in EACE 2027?",
     answer:
       "Yes! School students (Classes 9–12) are eligible to participate in UNHRC, UNGA DISEC, ECOSOC, AIPPM, and International Press (Photographer & Journalist). Overnight Crisis Committees and Moot Court are reserved exclusively for college students.",
   },
@@ -368,41 +368,41 @@ export const INDIAN_COLLEGES = [
 export const FEST_TIMELINE = [
   {
     day: "Day 01",
-    date: "Feb 06, 2026",
+    date: "Feb 06, 2027",
     theme: "Chromatic Dawn",
     accent: "from-[#FFFABE] via-[#E7581F] to-[#FB229E]",
     slots: [
-      { time: "09:30 AM", title: "Grand Carnival Inauguration & NITRIMUN Opening Ceremony", venue: "BBA Auditorium" },
-      { time: "10:30 AM", title: "The Quest of Chromara & Palette Fine Arts Opening", venue: "LA Lawns & RM Hall" },
-      { time: "02:30 PM", title: "SPOTLIGHT Monoact & India Quiz Finals", venue: "BBA & TIIR Auditorium" },
-      { time: "06:30 PM", title: "Fashionista Runway & Midnight Masque Ball", venue: "DTS & RM Hall" },
-      { time: "08:30 PM", title: "Maktub Live by HeartBeats & DnB Bass Night", venue: "Dilip Tirkey Stadium" },
+      { time: "09:30 AM", title: "Grand Carnival Inauguration & EACE 2027 Conference Opening Ceremony", venue: "Rangmanch" },
+      { time: "10:30 AM", title: "The Quest of Chromara & Palette Fine Arts Opening", venue: "R Block Ground" },
+      { time: "02:30 PM", title: "SPOTLIGHT Monoact & India Quiz Finals", venue: "Rangmanch" },
+      { time: "06:30 PM", title: "Fashionista Runway & Midnight Masque Ball", venue: "AA Ground" },
+      { time: "08:30 PM", title: "Maktub Live by HeartBeats & DnB Bass Night", venue: "AA Ground" },
     ],
   },
   {
     day: "Day 02",
-    date: "Feb 07, 2026",
+    date: "Feb 07, 2027",
     theme: "Kaleidoscope Pulse",
     accent: "from-[#FB229E] via-[#9906BE] to-[#3E71D9]",
     slots: [
-      { time: "10:00 AM", title: "Lalkaar Street Play & General Quiz Showdown", venue: "SAC Courtyard & TIIR" },
-      { time: "11:00 AM", title: "Terracotta Pottery Workshop & Odia Heritage Hunt", venue: "SAC & Lecture Avenue" },
-      { time: "03:00 PM", title: "BREAKBEATS 1v1 & 3v3 Street Dance Battles", venue: "LA Lawns Amphitheatre" },
-      { time: "04:30 PM", title: "Battle of Bands & Backalley Rap Rumble", venue: "DTS & SAC Open Stage" },
-      { time: "08:30 PM", title: "Pro Show Headliner: OLLY ESSE Live EDM Night", venue: "Dilip Tirkey Stadium" },
+      { time: "10:00 AM", title: "Lalkaar Street Play & General Quiz Showdown", venue: "R Block Ground" },
+      { time: "11:00 AM", title: "Terracotta Pottery Workshop & Heritage Hunt", venue: "R Block Ground" },
+      { time: "03:00 PM", title: "BREAKBEATS 1v1 & 3v3 Street Dance Battles", venue: "Rangmanch" },
+      { time: "04:30 PM", title: "Battle of Bands & Backalley Rap Rumble", venue: "AA Ground" },
+      { time: "08:30 PM", title: "Pro Show Headliner: OLLY ESSE Live EDM Night", venue: "AA Ground" },
     ],
   },
   {
     day: "Day 03",
-    date: "Feb 08, 2026",
+    date: "Feb 08, 2027",
     theme: "Symphony of Spectra",
     accent: "from-[#F3BC16] via-[#EA0B0F] to-[#FF0092]",
     slots: [
-      { time: "10:00 AM", title: "MELAS Quiz & Hip-Hop Freestyle Masterclass", venue: "TIIR & SAC Studio" },
-      { time: "11:00 AM", title: "Footloose Grand Dance Championship", venue: "BBA Auditorium" },
-      { time: "03:30 PM", title: "Colour Carnival Parade & NITRIMUN Closing Plenary", venue: "SAC Boulevard" },
-      { time: "06:00 PM", title: "Kaarvaan 5.0 Spoken Word & Mushaira Evening", venue: "BBA Auditorium" },
-      { time: "08:30 PM", title: "Grand Celebrity Concert Finale & Fireworks Salute", venue: "Dilip Tirkey Stadium" },
+      { time: "10:00 AM", title: "MELAS Quiz & Hip-Hop Freestyle Masterclass", venue: "R Block Ground" },
+      { time: "11:00 AM", title: "Footloose Grand Dance Championship", venue: "Rangmanch" },
+      { time: "03:30 PM", title: "Colour Carnival Parade & EACE 2027 Conference Closing Plenary", venue: "AA Ground" },
+      { time: "06:00 PM", title: "Kaarvaan 5.0 Spoken Word & Mushaira Evening", venue: "Rangmanch" },
+      { time: "08:30 PM", title: "Grand Celebrity Concert Finale & Fireworks Salute", venue: "AA Ground" },
     ],
   },
 ];

@@ -11,7 +11,7 @@ const CATEGORIES = [
   "Registration",
   "Accommodation",
   "Events & Pro Shows",
-  "NITRIMUN",
+  "EACE 2027",
 ] as const;
 
 function AccordionCard({
@@ -115,7 +115,7 @@ export default function FAQsPage() {
               aria-label="Search frequently asked questions"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search registration fees, hostel stay, Pro Shows, NITRIMUN..."
+              placeholder="Search registration fees, hostel stay, Pro Shows, EACE 2027..."
               className="input-field w-full pl-11 pr-4 py-3 text-sm font-inria"
             />
           </div>

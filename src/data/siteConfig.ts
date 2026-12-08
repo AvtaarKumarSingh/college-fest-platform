@@ -72,7 +72,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Team", href: "/team" },
   { label: "Merch", href: "/merch" },
   { label: "Sponsors", href: "/sponsors" },
-  { label: "MUN", href: "/register/mun" },
   { label: "FAQs", href: "/faqs" },
 ];
 
@@ -89,7 +88,6 @@ export const FOOTER_LINKS = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Events", href: "/events" },
-    { label: "MUN", href: "/register/mun" },
     { label: "Merch", href: "/merch" },
     { label: "Sponsors", href: "/sponsors" },
     { label: "Register", href: "/register" },

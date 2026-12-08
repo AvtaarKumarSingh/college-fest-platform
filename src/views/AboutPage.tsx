@@ -108,11 +108,11 @@ export default function AboutPage() {
             />
 
             <div className="about-card-body-2 font-inria text-base sm:text-lg llg:text-xl leading-relaxed shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-              IGNITIA&apos;26 is the annual literary and cultural extravaganza of NIT Rourkela and
-              Odisha&apos;s largest cultural fest— a celebration of creativity, talent, and youthful
+              IGNITIA&apos;27 is the annual literary, technical, and cultural extravaganza of PSIT Kanpur— a
+              celebration of creativity, talent, and youthful
               spirit. Bringing together artists, performers, and innovators from across the nation,
               the fest promises three days of high-energy events, captivating performances, and
-              unforgettable experiences. With a renewed vision and bigger stage, IGNITIA&apos;26
+              unforgettable experiences. With a renewed vision and bigger stage, IGNITIA&apos;27
               aims to redefine fest culture and create memories that last a lifetime.
             </div>
 
@@ -183,7 +183,7 @@ export default function AboutPage() {
             {
               icon: BookOpen,
               title: "Literary Odyssey",
-              desc: "Debates, investigative journalism, slam poetry, mushairas, quizzes, and NITRIMUN councils.",
+              desc: "Debates, investigative journalism, slam poetry, mushairas, quizzes, and EACE councils.",
               color: "text-[#fffabe]",
             },
             {

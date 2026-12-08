@@ -316,12 +316,9 @@ export default function HomePage() {
       <div className="relative z-20 py-3.5 border-y border-white/15 bg-gradient-to-r from-[#8d2357]/50 via-[#055a44]/40 to-[#9906be]/50 backdrop-blur-md">
         <AmbientMarquee speed={30} gradient={false} autoFill>
           <div className="flex items-center gap-8 px-4 font-berry tracking-widest text-sm md:text-lg uppercase text-white">
-            <span className="text-[#fffabe]">✦ IGNITIA 2026</span>
-            <span>CARNIVAL OF COLORS</span>
-            <span className="text-[#fb229e]">✦ ODISHA&apos;S LARGEST CULTURAL FEST</span>
-            <span>50+ EVENTS &amp; PRO SHOWS</span>
-            <span className="text-[#e7581f]">✦ NITRIMUN CONFERENCE</span>
-            <span>FEB 6 – 8 • NIT ROURKELA</span>
+            <span className="text-[#fffabe]">✦ Feb 6–8 · PSIT KANPUR</span>
+            <span>FEST CULTURE</span>
+            <span className="text-[#fb229e]">✦ IGNITIA 2027</span>
           </div>
         </AmbientMarquee>
       </div>
@@ -398,17 +395,16 @@ export default function HomePage() {
             <Reveal direction="left" className="lg:col-span-6 space-y-6">
               <div className="about-card-body-2 p-6 sm:p-8 space-y-5 shadow-2xl">
                 <span className="inline-block px-3.5 py-1 rounded-full text-xs font-inria font-bold uppercase tracking-widest bg-[#fb229e]/20 border border-[#fb229e]/40 text-[#fffabe]">
-                  Eastern India&apos;s Cultural Jewel
+                  PSIT Kanpur&apos;s Flagship Cultural Fest
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-calistoga text-white leading-snug">
                   Where Literature, Rhythm, Drama &amp; Chromatic Magic Collide
                 </h3>
                 <p className="font-inria text-base sm:text-lg text-white/85 leading-relaxed">
-                  IGNITIA&apos;26 is the annual literary and cultural extravaganza of NIT Rourkela
-                  and Odisha&apos;s largest student-held cultural festival. Bringing together
-                  performers, poets, dancers, filmmakers, and debaters from across India, this
-                  three-day Carnival of Colors transforms the lush NITR campus into an unforgettable
-                  stage of youthful artistry.
+                  IGNITIA&apos;27 is the annual literary, technical, and cultural extravaganza of
+                  PSIT Kanpur. Bringing together performers, poets, dancers, coders, filmmakers,
+                  and debaters from across the region, this three-day Carnival of Colors transforms
+                  the PSIT Kanpur campus into an unforgettable stage of youthful artistry.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <MainButton href="/about" className="h-[48px] px-6 text-base">
@@ -621,12 +617,12 @@ export default function HomePage() {
                     <span>9 Councils • School &amp; College</span>
                   </div>
                   <h3 className="text-3xl md:text-4xl font-berlins text-white">
-                    NITRIMUN 2026 Conference
+                    EACE 2027 Conference
                   </h3>
                   <p className="font-inria text-white/80 text-base md:text-lg leading-relaxed">
                     Hosted by Cognizen, simulate UNGA DISEC, UNHRC, ECOSOC, AIPPM, Overnight Crisis
                     Committees, International Press &amp; Constitutional Moot Court. Includes
-                    complimentary full IGNITIA 2026 access!
+                    complimentary full IGNITIA 2027 access!
                   </p>
                 </div>
                 <div>
