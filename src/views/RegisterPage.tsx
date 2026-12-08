@@ -121,7 +121,7 @@ export function RegisterPage() {
   } = useRegistrationState();
 
   const [step, setStep] = useState<Step>(() => {
-    if (passRecord && passRecord.type === "NITRUTSAV") return "complete";
+    if (passRecord && passRecord.type === "IGNITIA") return "complete";
     if (userEmail) return "form";
     return "auth";
   });
@@ -212,7 +212,7 @@ export function RegisterPage() {
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     const record: FestPassRecord = {
       passId: `NU26-${randomCode}`,
-      type: "NITRUTSAV",
+      type: "IGNITIA",
       name: authName.trim(),
       email: authEmail.trim(),
       phone,
@@ -229,7 +229,7 @@ export function RegisterPage() {
       }),
     };
     savePassRecord(record);
-    toast.success("NITRUTSAV 2026 Digital Fest Pass Generated!");
+    toast.success("IGNITIA 2026 Digital Fest Pass Generated!");
     setStep("complete");
   };
 
@@ -261,7 +261,7 @@ export function RegisterPage() {
                 Welcome to the Carnival of Colors
               </h2>
               <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-                Sign in with your Gmail account to register for NITRUTSAV 2026 competitions,
+                Sign in with your Gmail account to register for IGNITIA 2026 competitions,
                 workshops, accommodation, and evening Pro Shows.
               </p>
 
@@ -463,7 +463,7 @@ export function RegisterPage() {
                 <div className="p-4 rounded-xl bg-red-500/20 border border-red-400 text-red-100 text-sm flex items-start gap-3">
                   <AlertTriangle className="w-5 h-5 text-red-300 flex-shrink-0 mt-0.5" />
                   <span>
-                    Per NITRUTSAV 2026 Terms &amp; Conditions, students from Siksha O Anusandhan
+                    Per IGNITIA 2026 Terms &amp; Conditions, students from Siksha O Anusandhan
                     (SOA) University and ITER are strictly prohibited from participating.
                   </span>
                 </div>
@@ -591,7 +591,7 @@ export function RegisterPage() {
                   <Link href="/code-of-conduct" className="text-[#fffabe] underline">
                     Code of Conduct
                   </Link>{" "}
-                  of NITRUTSAV 2026.
+                  of IGNITIA 2026.
                 </span>
               </label>
 
@@ -833,7 +833,7 @@ function PassCardView({ pass }: { pass: FestPassRecord }) {
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#fb229e]/20 hover:bg-[#fb229e]/30 border border-[#fb229e]/50 text-white text-sm font-bold"
         >
           <InstagramIcon className="w-4 h-4 text-[#fb229e]" />
-          <span>Follow @nitrutsav_nitr</span>
+          <span>Follow @ignitia_nitr</span>
         </a>
 
         <Link
@@ -864,9 +864,9 @@ export function PaymentSuccessPage() {
 
   const fallbackPass: FestPassRecord = passRecord || {
     passId: "NU26-7492",
-    type: "NITRUTSAV",
+    type: "IGNITIA",
     name: "Carnival Participant",
-    email: "participant@nitrutsav.in",
+    email: "participant@ignitia.in",
     phone: "9876543210",
     institute: "National Institute of Technology Rourkela",
     rollNumber: "123CS0108",
@@ -926,7 +926,7 @@ export function LogoutPage() {
   const handleLogout = () => {
     signOutUser();
     clearPassRecord();
-    toast.success("Signed out of NITRUTSAV 2026 session.");
+    toast.success("Signed out of IGNITIA 2026 session.");
     navigate("/");
   };
 
@@ -937,7 +937,7 @@ export function LogoutPage() {
         <LogOut className="w-12 h-12 text-[#fb229e] mx-auto" />
         <h1 className="text-2xl font-calistoga text-white">Sign Out of Session?</h1>
         <p className="text-sm text-white/75">
-          You can sign back in anytime to view or generate a NITRUTSAV / NITRIMUN pass.
+          You can sign back in anytime to view or generate a IGNITIA / NITRIMUN pass.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <MainButton onClick={handleLogout} className="h-[46px] px-7 text-sm">

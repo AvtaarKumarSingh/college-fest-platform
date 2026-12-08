@@ -90,7 +90,7 @@ export function useEventCategory() {
    ===================================================== */
 export interface FestPassRecord {
   passId: string;
-  type: "NITRUTSAV" | "NITRIMUN";
+  type: "IGNITIA" | "NITRIMUN";
   name: string;
   email: string;
   phone: string;

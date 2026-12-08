@@ -1,3 +1,5 @@
-"use client";
-import { TeamPage } from "@/views/TeamAndContactPage";
-export default TeamPage;
+import { TeamPage } from '@/views/TeamAndContactPage';
+
+export default function Page() {
+  return <TeamPage />;
+}

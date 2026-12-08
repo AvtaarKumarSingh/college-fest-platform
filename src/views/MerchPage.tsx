@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import {
@@ -241,7 +243,7 @@ function MerchProductCard({
           {product.badge}
         </span>
 
-        {/* Crisp White Showcase Stage (Matches Original nitrutsav.in/merch) */}
+        {/* Crisp White Showcase Stage (Matches Original ignitia.in/merch) */}
         <div
           onClick={() => onOrder(product, selectedSize)}
           onKeyDown={(event) => { if (event.key === "Enter") onOrder(product, selectedSize); }}

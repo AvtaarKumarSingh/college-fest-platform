@@ -1,3 +1,5 @@
-"use client";
-import MerchPage from "@/views/MerchPage";
-export default MerchPage;
+import MerchPage from '@/views/MerchPage';
+
+export default function Page() {
+  return <MerchPage />;
+}

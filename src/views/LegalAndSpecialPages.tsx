@@ -76,10 +76,10 @@ function LegalShell({
 export function TermsAndConditionsPage() {
   return (
     <LegalShell title="Terms & Conditions">
-      <h2 className="text-xl font-bold text-white">Welcome to Nitrutsav 2026!</h2>
+      <h2 className="text-xl font-bold text-white">Welcome to Ignitia 2026!</h2>
       <p>
         These Terms and Conditions outline the rules, protocols, and regulations for the use of
-        Nitrutsav 2026&apos;s official website (<code className="text-[#fffabe]">nitrutsav.in</code>)
+        Ignitia 2026&apos;s official website (<code className="text-[#fffabe]">ignitia.in</code>)
         and participation in the fest hosted at the National Institute of Technology Rourkela. By
         accessing this website and registering, we assume you accept these terms and conditions in
         full.
@@ -87,22 +87,22 @@ export function TermsAndConditionsPage() {
 
       <h2 className="text-xl font-bold text-white pt-2">Intellectual Property Rights</h2>
       <p>
-        Unless otherwise stated, Nitrutsav and/or its licensors own the intellectual property rights
-        for all material on Nitrutsav 2026. All intellectual property rights are reserved. You may
-        access this from Nitrutsav 2026 for your personal use subject to restrictions set in these
+        Unless otherwise stated, Ignitia and/or its licensors own the intellectual property rights
+        for all material on Ignitia 2026. All intellectual property rights are reserved. You may
+        access this from Ignitia 2026 for your personal use subject to restrictions set in these
         terms and conditions. You must not:
       </p>
       <ul className="list-disc pl-6 space-y-1.5 text-white/85">
-        <li>Copy or republish material from Nitrutsav 2026 without attribution</li>
-        <li>Sell, rent, or sub-license material or fest passes from Nitrutsav 2026</li>
+        <li>Copy or republish material from Ignitia 2026 without attribution</li>
+        <li>Sell, rent, or sub-license material or fest passes from Ignitia 2026</li>
         <li>Reproduce, duplicate, or counterfeit digital QR passes</li>
-        <li>Redistribute commercial content from Nitrutsav 2026</li>
+        <li>Redistribute commercial content from Ignitia 2026</li>
       </ul>
 
       <h2 className="text-xl font-bold text-white pt-2">Participant Eligibility</h2>
       <p>
         Students from recognized educational institutions across India are eligible to participate
-        in Nitrutsav 2026 upon presenting a valid physical college identity card. However, students
+        in Ignitia 2026 upon presenting a valid physical college identity card. However, students
         from blacklisted institutions (e.g., Siksha O Anusandhan (SOA) University, including all its
         affiliated colleges, and Institute of Technical Education and Research (ITER)) are strictly
         prohibited from registering or participating in the fest.
@@ -124,8 +124,8 @@ export function TermsAndConditionsPage() {
 
       <p className="pt-2 text-sm text-white/75">
         If you have any questions about these Terms and Conditions, please contact us at{" "}
-        <a href="mailto:team@nitrutsav.in" className="text-[#fffabe] underline font-semibold">
-          team@nitrutsav.in
+        <a href="mailto:yapranjal31@gmail.com" className="text-[#fffabe] underline font-semibold">
+          yapranjal31@gmail.com
         </a>
         .
       </p>
@@ -138,13 +138,13 @@ export function PrivacyPolicyPage() {
     <LegalShell title="Privacy Policy">
       <p>
         This Privacy Policy describes our policies and procedures on the collection, use, and
-        disclosure of your information when you use the Nitrutsav 2026 Service and tells you about
+        disclosure of your information when you use the Ignitia 2026 Service and tells you about
         your privacy rights and how the law protects you.
       </p>
 
       <h2 className="text-xl font-bold text-white pt-2">Types of Data Collected</h2>
       <p>
-        While registering for Nitrutsav 2026 or NITRIMUN, we may ask you to provide certain
+        While registering for Ignitia 2026 or NITRIMUN, we may ask you to provide certain
         personally identifiable information used to verify your student status, issue digital QR
         passes, and allocate campus accommodation:
       </p>
@@ -166,14 +166,14 @@ export function PrivacyPolicyPage() {
       <h2 className="text-xl font-bold text-white pt-2">Security &amp; Retention</h2>
       <p>
         The security of your Personal Data is paramount to us. All registration records are stored
-        on encrypted cloud infrastructure managed by DSC NIT Rourkela and the Student Activity
+        on encrypted cloud infrastructure managed by Team Ignitia and the Student Activity
         Centre (SAC) and are never sold to third-party advertisers.
       </p>
 
       <p className="pt-2 text-sm text-white/75">
         For data inquiries or corrections, write to{" "}
-        <a href="mailto:team@nitrutsav.in" className="text-[#fffabe] underline font-semibold">
-          team@nitrutsav.in
+        <a href="mailto:yapranjal31@gmail.com" className="text-[#fffabe] underline font-semibold">
+          yapranjal31@gmail.com
         </a>
         .
       </p>
@@ -185,13 +185,13 @@ export function RefundPolicyPage() {
   return (
     <LegalShell title="Refund Policy">
       <p>
-        At Nitrutsav 2026, we are committed to providing an enriching experience for all
+        At Ignitia 2026, we are committed to providing an enriching experience for all
         participants. Please review our registration fee and refund policy carefully:
       </p>
 
       <h2 className="text-xl font-bold text-white pt-2">Pricing</h2>
       <p>
-        The registration fees for Nitrutsav 2026 apply to all students from outside NIT Rourkela.
+        The registration fees for Ignitia 2026 apply to all students from outside NIT Rourkela.
         This fee grants access to events, workshops, exhibitions, and Pro Shows during the fest. For
         students of NIT Rourkela with a valid institute identity card, registration is completely
         free.
@@ -213,7 +213,7 @@ export function RefundPolicyPage() {
 
       <h2 className="text-xl font-bold text-white pt-2">Event Cancellation by Organizers</h2>
       <p>
-        Refunds will only be issued if Nitrutsav 2026 is officially canceled in its entirety by the
+        Refunds will only be issued if Ignitia 2026 is officially canceled in its entirety by the
         organizers. In such a case, all registered external participants will receive a full refund
         through the original payment method, processed within 14 business days of the official
         announcement.
@@ -228,8 +228,8 @@ export function RefundPolicyPage() {
 
       <p className="pt-2 text-sm text-white/75">
         Need payment verification support? Contact{" "}
-        <a href="mailto:team@nitrutsav.in" className="text-[#fffabe] underline font-semibold">
-          team@nitrutsav.in
+        <a href="mailto:yapranjal31@gmail.com" className="text-[#fffabe] underline font-semibold">
+          yapranjal31@gmail.com
         </a>{" "}
         (response within 24–48 hours).
       </p>
@@ -242,14 +242,14 @@ export function CodeOfConductPage() {
     <LegalShell title="Code of Conduct">
       <p>
         This Code of Conduct outlines our expectations for all participants, performers, delegates,
-        and visitors at Nitrutsav 2026. We are committed to providing a welcoming, safe, and
+        and visitors at Ignitia 2026. We are committed to providing a welcoming, safe, and
         inclusive environment for everyone at NIT Rourkela.
       </p>
 
       <h2 className="text-xl font-bold text-white pt-2">Expected Behavior</h2>
       <ul className="list-disc pl-6 space-y-1.5 text-white/85">
         <li>Be respectful, courteous, and considerate toward fellow participants and campus staff</li>
-        <li>Carry your NITRUTSAV 2026 QR Pass and valid College ID Card at all times</li>
+        <li>Carry your IGNITIA 2026 QR Pass and valid College ID Card at all times</li>
         <li>Respect personal boundaries, hostel curfews, and venue safety rules</li>
         <li>Honor the artistic and cultural performances on stage without disruption</li>
         <li>Alert organizers or campus security immediately if you notice violations</li>
@@ -274,8 +274,8 @@ export function CodeOfConductPage() {
       <div className="p-5 rounded-2xl bg-black/45 border border-white/15 space-y-2 text-sm">
         <p>
           <strong className="text-[#fffabe]">Email:</strong>{" "}
-          <a href="mailto:team@nitrutsav.in" className="underline">
-            team@nitrutsav.in
+          <a href="mailto:yapranjal31@gmail.com" className="underline">
+            yapranjal31@gmail.com
           </a>
         </p>
         <p>
@@ -312,7 +312,7 @@ export function ComingSoonPage() {
 
         <img decoding="async" loading="lazy"
           src={SPECIAL_IMAGES.comingSoonLogo}
-          alt="NITRUTSAV 2026"
+          alt="IGNITIA 2026"
           className="w-[85%] max-w-[620px] h-auto drop-shadow-[0_0_30px_rgba(255,215,0,0.35)]"
         />
 
@@ -341,7 +341,7 @@ export function NotFoundPage() {
       />
       <div className="absolute inset-0 bg-black/55" />
 
-      {/* Background Watermark Logos (Original nitrutsav.in Not-Found Design) */}
+      {/* Background Watermark Logos (Original ignitia.in Not-Found Design) */}
       <div className="absolute inset-0 flex flex-col items-center justify-around pointer-events-none opacity-25 px-6">
         <img decoding="async" loading="lazy"
           src={SPECIAL_IMAGES.comingSoonLogo}

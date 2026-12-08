@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Mail, Sparkles, BookOpen, Music2, Palette, Mic2 } from "lucide-react";
@@ -106,18 +108,18 @@ export default function AboutPage() {
             />
 
             <div className="about-card-body-2 font-inria text-base sm:text-lg llg:text-xl leading-relaxed shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-              NITRUTSAV&apos;26 is the annual literary and cultural extravaganza of NIT Rourkela and
+              IGNITIA&apos;26 is the annual literary and cultural extravaganza of NIT Rourkela and
               Odisha&apos;s largest cultural fest— a celebration of creativity, talent, and youthful
               spirit. Bringing together artists, performers, and innovators from across the nation,
               the fest promises three days of high-energy events, captivating performances, and
-              unforgettable experiences. With a renewed vision and bigger stage, NITRUTSAV&apos;26
+              unforgettable experiences. With a renewed vision and bigger stage, IGNITIA&apos;26
               aims to redefine fest culture and create memories that last a lifetime.
             </div>
 
             <div className="flex items-center justify-center gap-4 w-full">
               <Lines length={lengths.about.l2} className="hidden lsm:block" />
               <div className="text-2xl llg:text-3xl text-white whitespace-nowrap font-berry tracking-wider">
-                NITRUTSAV 2026
+                IGNITIA 2026
               </div>
               <Lines
                 flowDirection="rtl"
@@ -149,8 +151,8 @@ export default function AboutPage() {
               <div className="video-card-body relative w-full aspect-video overflow-hidden rounded-xl shadow-[0_20px_60px_rgba(251,34,158,0.22)]">
                 <iframe loading="lazy"
                   className="w-full h-full rounded-lg border-0"
-                  src="https://www.youtube.com/embed/tf1e1E3EwZE"
-                  title="NITRUTSAV Official Theme Reveal"
+                  src="https://www.youtube.com/embed/S8imj1ZuAl0"
+                  title="IGNITIA Official Theme Reveal"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 />

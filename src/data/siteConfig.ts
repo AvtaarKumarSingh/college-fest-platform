@@ -68,7 +68,6 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Brochure", href: BROCHURE_URL, external: true },
   { label: "Events", href: "/events" },
   { label: "Team", href: "/team" },
   { label: "Merch", href: "/merch" },
@@ -107,20 +106,20 @@ export const FOOTER_LINKS = {
   socialLinks: [
     {
       label: "Instagram",
-      href: "https://www.instagram.com/nitrutsav_nitr?igsh=dTZvbWUzeGRvMmRw",
+      href: "https://instagram.com/pranjal__.31",
     },
     {
       label: "WhatsApp",
-      href: "https://whatsapp.com/channel/0029Vb7VdBI4Crfn867OO73q",
+      href: "https://wa.me/919219920362",
     },
   ],
   contact: {
-    email: "team@nitrutsav.in",
+    email: "yapranjal31@gmail.com",
   },
   credits: {
-    team: "DSC NIT Rourkela",
-    teamLink: "https://gdsc-nitr.netlify.app",
-    copyright: "© 2026 Nitrutsav, NIT Rourkela. All rights reserved.",
+    team: "Team Braynix",
+    teamLink: "https://braynix.in",
+    copyright: "© 2026 Ignitia. All rights reserved.",
   },
 };
 
@@ -150,36 +149,22 @@ export interface Official {
 
 export const INSTITUTE_OFFICIALS: Official[] = [
   {
-    name: "Prof. K. Umamaheshwar Rao",
+    name: "Shri Pranveer Singh",
+    title: "Chairman",
+    designation: "Patron, Ignitia 2026",
+    email: "info@psit.ac.in",
+  },
+  {
+    name: "Prof. (Dr.) A. P. Singh",
     title: "Director",
-    designation: "Patron, NITRUTSAV 2026",
-    email: "director@nitrkl.ac.in",
+    designation: "Pranveer Singh Institute of Technology",
+    email: "director@psit.ac.in",
   },
   {
-    name: "Prof. Niranjan Panda",
+    name: "Dean Student Welfare",
     title: "Dean (Student Welfare)",
-    designation: "Professor",
-    email: "dean-sw@nitrkl.ac.in",
-  },
-  {
-    name: "Prof. Rajeev Kumar Panda",
-    title: "President, SAC",
-    designation: "Professor",
-    email: "rkpanda@nitrkl.ac.in",
-  },
-  {
-    name: "Prof. Prateek Khatri",
-    title: "Vice President",
-    society: "Literary & Cultural Society, SAC",
-    designation: "Assistant Professor, Chemical Engineering",
-    email: "khatrip@nitrkl.ac.in",
-  },
-  {
-    name: "Prof. Adyasha Swayamsiddha Amanta",
-    title: "Vice President",
-    society: "Literary & Cultural Society, SAC",
-    designation: "Assistant Professor, Civil Engineering",
-    email: "amantaa@nitrkl.ac.in",
+    designation: "PSIT Kanpur",
+    email: "dsw@psit.ac.in",
   },
 ];
 
@@ -197,20 +182,20 @@ export const CONVENORS: ContactPerson[] = [
   {
     id: "shiba",
     name: "Shiba Nanda Sethy",
-    role: "(Convenor - NITRUTSAV)",
+    role: "(Convenor - IGNITIA)",
     committee: "Overall Fest Execution & Operations",
-    phone: "+91-76828 66577",
-    email: "team@nitrutsav.in",
+    phone: "+91 9219920362",
+    email: "yapranjal31@gmail.com",
     image:
       "https://res.cloudinary.com/domaovjhf/image/upload/v1767961273/nitrutsav-2026/ovwfvrsrhkkw4iigcdzk.jpg",
   },
   {
     id: "sidheshwar",
     name: "Sidheshwar Mahananda",
-    role: "(Convenor - NITRUTSAV)",
+    role: "(Convenor - IGNITIA)",
     committee: "Cultural Affairs & Strategic Relations",
     phone: "+91-63718 72187",
-    email: "team@nitrutsav.in",
+    email: "team@ignitia.in",
     image:
       "https://res.cloudinary.com/domaovjhf/image/upload/v1767961274/nitrutsav-2026/eo2bsfu5xno4fe0dqrse.jpg",
   },
@@ -218,41 +203,32 @@ export const CONVENORS: ContactPerson[] = [
 
 export const CORE_ORGANIZING_TEAM: ContactPerson[] = [
   {
-    id: "debadutta",
-    name: "Debadutta Nayak",
-    role: "(Organizing Team - NITRUTSAV)",
-    committee: "Events & Stage Management",
+    id: "pranjal",
+    name: "Pranjal Yadav",
+    role: "(Core Team - 2k26 Ignitia)",
+    committee: "Lead Developer & Platform Architecture (github.com/pranjal2410719)",
+    phone: "+91 9219920362",
+    email: "yapranjal31@gmail.com",
+  },
+  {
+    id: "avtaar",
+    name: "Avtaar Kumar Singh",
+    role: "(Core Team - 2k26 Ignitia)",
+    committee: "Events, Operations & Stage Management",
     phone: "+91-78550 34580",
-    email: "events@nitrutsav.in",
+    email: "events@ignitia.in",
   },
   {
-    id: "shrinmaya",
-    name: "Shrinmaya Mallick",
-    role: "(Organizing Team - NITRUTSAV)",
-    committee: "Sponsorship & Public Relations",
+    id: "aviral",
+    name: "Aviral Bajpei",
+    role: "(Core Team - 2k26 Ignitia)",
+    committee: "Sponsorship, PR & Participant Relations",
     phone: "+91-72052 73401",
-    email: "sponsors@nitrutsav.in",
-  },
-  {
-    id: "hospitality",
-    name: "Hospitality & Accommodation Desk",
-    role: "(Participant Relations - SAC)",
-    committee: "Guest Reception & Campus Stay",
-    phone: "+91-76828 66577",
-    email: "team@nitrutsav.in",
-  },
-  {
-    id: "tech",
-    name: "DSC NIT Rourkela",
-    role: "(Official Technical Partner)",
-    committee: "Web Platform, Registrations & Passes",
-    phone: "+91-63718 72187",
-    email: "team@dscnitrourkela.org",
+    email: "sponsors@ignitia.in",
   },
 ];
 
 export const INSTITUTE_INFO = {
-  name: "NATIONAL INSTITUTE OF TECHNOLOGY ROURKELA",
-  location:
-    "SRICCE OFFICE NIT ROURKELA, NATIONAL INSTITUTE OF TECHNOLOGY, ROURKELA, SECTOR-02, ROURKELA, Sundargarh, Odisha, 769008",
+  name: "Pranveer Singh Institute of Technology (PSIT)",
+  location: "PSIT Kanpur, Bhauti Pratappur, Kanpur, Uttar Pradesh, India",
 };

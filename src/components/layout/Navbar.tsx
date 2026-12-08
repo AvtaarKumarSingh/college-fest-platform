@@ -1,103 +1,121 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { Menu, X, Ticket } from 'lucide-react';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowUpRight, ChevronDown, Menu, Ticket, Volume2, VolumeX } from "lucide-react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { NAV_ITEMS, NAVBAR_IMAGES } from "@/data/siteConfig";
+import { useAudio, useEventCategory, useRegistrationState } from "@/contexts/AppContexts";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { Dialog } from "@/components/ui/Dialog";
 
-const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/events', label: 'Events' },
-  { href: '/clubs', label: 'Clubs' },
-  { href: '/schedule', label: 'Schedule' },
-  { href: '/gallery', label: 'Gallery' },
-  { href: '/sponsors', label: 'Sponsors' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-];
+function SoundToggle() {
+  const { isPlaying, toggle } = useAudio();
+  return (
+    <button type="button" onClick={toggle} aria-label={isPlaying ? "Pause Carnival music" : "Play Carnival music"} aria-pressed={isPlaying} className="nav-sound">
+      {isPlaying ? <Volume2 size={17} /> : <VolumeX size={17} />}
+      <span className="sr-only">Carnival soundtrack</span>
+    </button>
+  );
+}
 
 export function Navbar() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [eventsOpen, setEventsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname() ?? "/";
+  const router = useRouter();
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const { scrollY } = useScroll();
+  const { activeCategory, setActiveCategory, categories } = useEventCategory();
+  const { passRecord } = useRegistrationState();
+
+  useMotionValueEvent(scrollY, "change", (value) => {
+    setScrolled((current) => current === (value > 28) ? current : value > 28);
+  });
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setEventsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => { if (desktop) setMenuOpen(false); }, [desktop]);
+
+  const isActive = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2 font-bold tracking-tight text-zinc-950">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#e85926] text-sm font-black text-white">
-            IG
-          </span>
-          <span className="text-lg">Ignitia 2026</span>
-        </Link>
-
-        <nav className="hidden items-center gap-6 md:flex">
-          {NAV_LINKS.map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-medium transition-colors ${
-                  active ? 'text-[#e85926]' : 'text-zinc-600 hover:text-zinc-950'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/tickets/recover"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
-          >
-            <Ticket className="h-4 w-4" />
-            Recover Ticket
+    <>
+      <header className={`site-nav ${scrolled ? "site-nav--scrolled" : ""}`}>
+        <div className="nav-inner">
+          <Link href="/" className="nav-brand" aria-label="Ignitia home">
+            <img src={NAVBAR_IMAGES.mobileLogo} alt="" width="38" height="38" />
+            <span>IGNITIA<small>THE CARNIVAL / 2026</small></span>
           </Link>
-          <Link
-            href="/events"
-            className="rounded-lg bg-zinc-950 px-4 py-1.5 text-sm font-medium text-white hover:bg-zinc-800"
-          >
-            Register Now
-          </Link>
-        </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          className="rounded-lg p-2 text-zinc-700 md:hidden"
-          aria-label="Toggle navigation"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="border-t border-zinc-200 bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="text-sm font-medium text-zinc-700 hover:text-[#e85926]"
-              >
-                {link.label}
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {NAV_ITEMS.map((item) => item.external ? (
+              <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" className="nav-link">{item.label}<ArrowUpRight size={10} /></a>
+            ) : (
+              <Link key={item.label} href={item.href} className={`nav-link ${isActive(item.href) ? "is-active" : ""}`} aria-current={isActive(item.href) ? "page" : undefined}>
+                {item.label}
+                {isActive(item.href) && <motion.span layoutId="nav-underline" className="nav-underline" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
               </Link>
             ))}
-            <Link
-              href="/tickets/recover"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-800"
-            >
-              <Ticket className="h-4 w-4" />
-              Recover Ticket
+          </nav>
+
+          <div className="nav-actions">
+            <SoundToggle />
+            <Link href={passRecord ? "/success" : "/register"} className="nav-register">
+              <Ticket size={14} /><span>{passRecord ? "My Pass" : "Register"}</span><ArrowUpRight size={13} />
             </Link>
+            <button type="button" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-haspopup="dialog" onClick={() => setMenuOpen(true)} className="nav-menu-toggle"><Menu size={22} /></button>
           </div>
         </div>
-      )}
-    </header>
+      </header>
+
+      <Dialog open={menuOpen && !desktop} onClose={() => setMenuOpen(false)} title="Navigation" variant="menu">
+        <div className="mobile-menu-content">
+          <p className="mobile-menu-eyebrow">IGNITIA 2026</p>
+          <nav aria-label="Mobile navigation" className="mobile-menu-links">
+            {NAV_ITEMS.map((item, index) => (
+              <div key={item.label} className="mobile-menu-item">
+                <div className="mobile-menu-row">
+                  <span className="mobile-menu-number">{String(index + 1).padStart(2, "0")}</span>
+                  {item.external ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>{item.label}<ArrowUpRight size={18} /></a>
+                  ) : (
+                    <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</Link>
+                  )}
+                  {item.label === "Events" && (
+                    <button type="button" aria-label="Toggle event categories" aria-expanded={eventsOpen} onClick={() => setEventsOpen((open) => !open)} className="mobile-category-toggle">
+                      <ChevronDown size={18} className={eventsOpen ? "rotate-180" : ""} />
+                    </button>
+                  )}
+                </div>
+                {item.label === "Events" && <AnimatePresence initial={false}>{eventsOpen && (
+                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                    <div className="mobile-menu-categories">
+                      {categories.map((category) => (
+                        <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => {
+                          setActiveCategory(category);
+                          setMenuOpen(false);
+                          router.push("/events");
+                        }}>{category}<ArrowUpRight size={12} /></button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}</AnimatePresence>}
+              </div>
+            ))}
+          </nav>
+          <Link href={passRecord ? "/success" : "/register"} onClick={() => setMenuOpen(false)} className="mobile-menu-cta">
+            {passRecord ? "Your digital pass" : "Join the Carnival"}<ArrowUpRight size={17} />
+          </Link>
+          <a className="mobile-menu-contact" href="mailto:yapranjal31@gmail.com">yapranjal31@gmail.com</a>
+        </div>
+      </Dialog>
+    </>
   );
 }
 

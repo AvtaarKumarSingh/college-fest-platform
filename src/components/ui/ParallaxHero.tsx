@@ -38,8 +38,8 @@ export default function ParallaxHero({ active }: { active: boolean }) {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const x = useSpring(rawX, { stiffness: 75, damping: 24, restDelta: 0.05 });
-  const y = useSpring(rawY, { stiffness: 75, damping: 24, restDelta: 0.05 });
+  const x = useSpring(rawX, { stiffness: 120, damping: 20, restDelta: 0.05 });
+  const y = useSpring(rawY, { stiffness: 120, damping: 20, restDelta: 0.05 });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const progress = useTransform(scrollYProgress, (value) => canAnimate ? Math.min(value, 1) : 0);
   const { scrollTo } = useSmoothScroll();
@@ -49,8 +49,8 @@ export default function ParallaxHero({ active }: { active: boolean }) {
     if (!hero || !canAnimate || !active || !visible) return;
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
-      rawX.set((event.clientX / window.innerWidth - 0.5) * 12);
-      rawY.set((event.clientY / window.innerHeight - 0.5) * 8);
+      rawX.set((event.clientX / window.innerWidth - 0.5) * 48);
+      rawY.set((event.clientY / window.innerHeight - 0.5) * 32);
     };
     const reset = () => { rawX.set(0); rawY.set(0); };
     hero.addEventListener("pointermove", move, { passive: true });
@@ -64,7 +64,7 @@ export default function ParallaxHero({ active }: { active: boolean }) {
 
   const shared = { x, y, progress };
   return (
-    <section ref={ref} className="carnival-hero hero-bg" aria-label="NITRUTSAV 2026, Carnival of Colors">
+    <section ref={ref} className="carnival-hero hero-bg" aria-label="IGNITIA 2026, Carnival of Colors">
       <Layer {...shared} depth={0.4} className="hero-scenery">
         <picture>
           <source media="(max-width: 767px)" srcSet={HERO_IMAGES.backgroundMobile} />
@@ -90,13 +90,13 @@ export default function ParallaxHero({ active }: { active: boolean }) {
       <div className="hero-title-position">
         <Layer {...shared} depth={0.6} className="hero-title">
           <motion.div
-            initial={false}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: active ? 1 : 0, y: active ? 0 : 16 }}
             transition={{ duration: reduced ? 0 : 0.7, delay: 0.1 }}
           >
             <p className="hero-edition">NIT ROURKELA <span aria-hidden="true">/</span> FEB 06 - 08, 2026</p>
             <h1 className="hero-wordmark">
-              <span className="sr-only">NITRUTSAV 2026</span>
+              <span className="sr-only">IGNITIA 2026</span>
               <img src={HERO_IMAGES.logo} alt="" fetchPriority="high" decoding="async" />
             </h1>
             <p className="hero-tagline">A carnival of colors. A celebration of you.</p>
@@ -113,7 +113,7 @@ export default function ParallaxHero({ active }: { active: boolean }) {
       <div className="hero-vignette" />
       <motion.div
         className="hero-actions"
-        initial={false}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: active ? 1 : 0, y: active ? 0 : 12 }}
         transition={{ duration: reduced ? 0 : 0.6, delay: 0.2 }}
       >

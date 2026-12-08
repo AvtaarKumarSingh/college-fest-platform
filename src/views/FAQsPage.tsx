@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Search, MessageCircleQuestion } from "lucide-react";

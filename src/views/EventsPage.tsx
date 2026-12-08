@@ -185,7 +185,7 @@ export default function EventsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-inria uppercase tracking-[0.22em] text-[#fffabe]">
             <Sparkles className="w-4 h-4 text-[#fb229e]" />
-            <span>NITRUTSAV 2026 • {ALL_EVENTS.length} Cultural Experiences</span>
+            <span>IGNITIA 2026 • {ALL_EVENTS.length} Cultural Experiences</span>
           </div>
 
           <div className="flex max-w-full items-center gap-1 self-start sm:self-auto bg-black/50 backdrop-blur-md p-1 rounded-full border border-white/15">
@@ -242,7 +242,7 @@ export default function EventsPage() {
         {viewMode === "carousel" ? (
           <>
             {/* =====================================================
-                HERO POSTER SWIPER (Authentic nitrutsav.in Layout)
+                HERO POSTER SWIPER (Authentic ignitia.in Layout)
                 ===================================================== */}
             <div className="relative w-full min-w-0 py-4" ref={stageRef} data-cursor="drag">
               <Swiper
@@ -423,7 +423,7 @@ export default function EventsPage() {
                 </AnimatePresence>
               </div>
 
-              {/* Right Desktop Category List (Original nitrutsav.in Style) */}
+              {/* Right Desktop Category List (Original ignitia.in Style) */}
               <div className="hidden lg:flex lg:col-span-5 min-w-0 flex-col items-end justify-start gap-4 pr-8 pt-2">
                 {categories.map((category) => {
                   const isActive = activeCategory === category;

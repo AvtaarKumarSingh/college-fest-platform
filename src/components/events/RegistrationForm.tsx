@@ -98,78 +98,83 @@ export function RegistrationForm({
 
   if (isFull) {
     return (
-      <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 text-center">
-        <p className="font-semibold text-zinc-900">Registrations Closed</p>
-        <p className="mt-1 text-sm text-zinc-600">This event has reached its maximum capacity.</p>
+      <div className="rounded-2xl border border-white/15 bg-white/5 p-6 text-center backdrop-blur-md">
+        <p className="font-calistoga text-lg text-white">Registrations Closed</p>
+        <p className="mt-1 text-sm text-white/70">This event has reached its maximum capacity.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-6">
-      <h3 className="text-lg font-bold text-zinc-950">
-        Register {feePaise === 0 ? '(Free)' : `(₹${(feePaise / 100).toFixed(0)})`}
-      </h3>
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-md shadow-2xl">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 className="font-calistoga text-xl text-white">
+          Register Now
+        </h3>
+        <span className="rounded-full bg-[#fb229e]/20 border border-[#fb229e]/40 px-3 py-0.5 text-xs font-bold text-[#fb229e]">
+          {feePaise === 0 ? 'Free' : `₹${(feePaise / 100).toFixed(0)}`}
+        </span>
+      </div>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-lg border border-red-500/40 bg-red-500/15 px-3 py-2 text-sm text-red-200">
           {error}
         </div>
       )}
 
       <div>
-        <label className="block text-xs font-semibold uppercase text-zinc-600">Full Name *</label>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">Full Name *</label>
         <input
           type="text"
           required
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-950 focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#fb229e] focus:outline-none"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase text-zinc-600">Email *</label>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">Email *</label>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-950 focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#fb229e] focus:outline-none"
         />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-semibold uppercase text-zinc-600">Roll Number *</label>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">Roll Number *</label>
           <input
             type="text"
             required
             value={rollNumber}
             onChange={(e) => setRollNumber(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-950 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#fb229e] focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase text-zinc-600">Department *</label>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">Department *</label>
           <input
             type="text"
             required
             placeholder="e.g. CSE, ECE"
             value={department}
             onChange={(e) => setDepartment(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-950 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#fb229e] focus:outline-none"
           />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-semibold uppercase text-zinc-600">Academic Year *</label>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">Academic Year *</label>
           <select
             value={academicYear}
             onChange={(e) => setAcademicYear(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-950 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#1b0b2e] px-3.5 py-2.5 text-sm text-white focus:border-[#fb229e] focus:outline-none"
           >
             <option>1st Year</option>
             <option>2nd Year</option>
@@ -178,7 +183,7 @@ export function RegistrationForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold uppercase text-zinc-600">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">
             Phone {requirePhone ? '*' : '(Optional)'}
           </label>
           <input
@@ -186,7 +191,7 @@ export function RegistrationForm({
             required={requirePhone}
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-950 focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#fb229e] focus:outline-none"
           />
         </div>
       </div>
@@ -194,17 +199,17 @@ export function RegistrationForm({
       {isTeamEvent && (
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold uppercase text-zinc-600">Team Name *</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">Team Name *</label>
             <input
               type="text"
               required
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-950 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#fb229e] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase text-zinc-600">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">
               Team Size ({minTeamSize}-{maxTeamSize}) *
             </label>
             <input
@@ -214,7 +219,7 @@ export function RegistrationForm({
               required
               value={teamSize}
               onChange={(e) => setTeamSize(Number(e.target.value))}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-950 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#fb229e] focus:outline-none"
             />
           </div>
         </div>
@@ -222,7 +227,7 @@ export function RegistrationForm({
 
       {customFields.map((field) => (
         <div key={field.id}>
-          <label className="block text-xs font-semibold uppercase text-zinc-600">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-white/70">
             {field.label} {field.is_required ? '*' : ''}
           </label>
           {field.field_type === 'select' && field.options ? (
@@ -232,7 +237,7 @@ export function RegistrationForm({
               onChange={(e) =>
                 setCustomValues((prev) => ({ ...prev, [field.field_key]: e.target.value }))
               }
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#1b0b2e] px-3.5 py-2.5 text-sm text-white focus:border-[#fb229e] focus:outline-none"
             >
               <option value="">Select...</option>
               {field.options.map((opt) => (
@@ -249,7 +254,7 @@ export function RegistrationForm({
               onChange={(e) =>
                 setCustomValues((prev) => ({ ...prev, [field.field_key]: e.target.value }))
               }
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-[#fb229e] focus:outline-none"
             />
           )}
         </div>
@@ -258,7 +263,7 @@ export function RegistrationForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-xl bg-[#e85926] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#d14d1e] disabled:opacity-50"
+        className="w-full rounded-xl bg-gradient-to-r from-[#fb229e] to-[#fd461d] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-[#fb229e]/25 transition hover:opacity-90 disabled:opacity-50"
       >
         {loading ? 'Submitting...' : feePaise === 0 ? 'Complete Registration' : 'Proceed to Payment'}
       </button>

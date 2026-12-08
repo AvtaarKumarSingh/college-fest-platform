@@ -17,7 +17,7 @@ import { useMediaQuery } from "../../hooks/useMediaQuery";
 const MotionLink = motion.create(Link);
 
 /* =====================================================
-   HAND-PAINTED CARNIVAL BUTTON (Original nitrutsav.in)
+   HAND-PAINTED CARNIVAL BUTTON (Original ignitia.in)
    ===================================================== */
 interface PaintButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children?: React.ReactNode;

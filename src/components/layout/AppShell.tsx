@@ -1,16 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useIsPresent,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { type ReactNode } from "react";
+import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import { Toaster } from "sonner";
 
 import {
@@ -22,20 +13,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import AnimatedCursor from "@/components/ui/AnimatedCursor";
 import { FloatingControls } from "@/components/ui/FloatingControls";
-import { SmoothScrollProvider, useSmoothScroll } from "@/contexts/ScrollContext";
-
-const pageTitles: Record<string, string> = {
-  "/": "Carnival of Colors",
-  "/about": "Our Story",
-  "/events": "Explore Events",
-  "/team": "The Team",
-  "/contact": "Contact",
-  "/merch": "Official Merchandise",
-  "/sponsors": "Our Partners",
-  "/faqs": "Frequently Asked Questions",
-  "/register": "Fest Registration",
-  "/register/mun": "NITRIMUN Registration",
-};
+import { SmoothScrollProvider } from "@/contexts/ScrollContext";
 
 function ScrollProgressRibbon() {
   const { scrollYProgress } = useScroll();
@@ -57,52 +35,7 @@ function ScrollProgressRibbon() {
   );
 }
 
-function RouteStage({ children }: { children: ReactNode }) {
-  const pathname = usePathname() ?? "/";
-  const { scrollTo } = useSmoothScroll();
-  const reduced = useReducedMotion();
-  const present = useIsPresent();
-  const mainRef = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const hash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
-    const search = typeof window !== "undefined" ? window.location.search : "";
-    const anchor = hash || new URLSearchParams(search).get("section");
-    const target = anchor ? document.getElementById(anchor) : null;
-    scrollTo(target ?? 0, true, target ? -100 : 0);
-    document.title = `${pageTitles[pathname] ?? "Nitrutsav"} | NITRUTSAV 2026`;
-  }, [pathname, scrollTo]);
-
-  return (
-    <motion.main
-      ref={mainRef}
-      id="main-content"
-      tabIndex={-1}
-      inert={!present}
-      className="route-stage"
-      initial={{ opacity: reduced ? 1 : 0 }}
-      animate={{
-        opacity: 1,
-        transition: { duration: reduced ? 0 : 0.34, ease: [0.22, 1, 0.36, 1] },
-      }}
-      exit={{
-        opacity: 0,
-        transition: { duration: reduced ? 0 : 0.13, ease: "easeOut" },
-      }}
-      onAnimationComplete={() => {
-        if (present && document.activeElement?.closest("header,footer")) {
-          mainRef.current?.focus({ preventScroll: true });
-        }
-      }}
-    >
-      {children}
-    </motion.main>
-  );
-}
-
 export function AppShell({ children }: { children: ReactNode }) {
-  const pathname = usePathname() ?? "/";
-
   return (
     <MotionConfig
       reducedMotion="user"
@@ -131,11 +64,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   Skip to content
                 </a>
                 <Navbar />
-                <div className="flex-1 min-w-0">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <RouteStage key={pathname}>{children}</RouteStage>
-                  </AnimatePresence>
-                </div>
+                <div className="flex-1 min-w-0">{children}</div>
                 <Footer />
               </div>
             </RegistrationProvider>

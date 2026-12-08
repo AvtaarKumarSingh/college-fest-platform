@@ -7,65 +7,108 @@ export interface SponsorItem {
 
 export const SPONSORS_LIST: SponsorItem[] = [
   {
-    name: "Gaylords Group",
-    href: "https://www.gaylordsgroup.com",
-    logo: "https://res.cloudinary.com/domaovjhf/image/upload/f_webp,q_80,c_limit,w_760/v1769110926/d5gqsrm8rezffups6l2c_stxo1r.webp",
-    type: "Major Sponsor",
-  },
-  {
-    name: "HPCL",
-    href: "https://www.hindustanpetroleum.com/",
-    logo: "https://res.cloudinary.com/domaovjhf/image/upload/f_webp,q_80,c_limit,w_760/v1769110945/bsuciidl6vzylrle3fny_i7lcfe.png",
-    type: "Platinum Sponsor",
-  },
-  {
-    name: "Hotel Neelam",
-    href: "https://www.instagram.com/the.neelam.restaurant/",
-    logo: "https://res.cloudinary.com/domaovjhf/image/upload/f_webp,q_80,c_limit,w_760/v1769110964/zz0hja4mitnjngvwpt47_w4dhvy.png",
-    type: "Platinum Sponsor",
-  },
-  {
-    name: "Odisha Computer Application Centre",
-    href: "https://www.ocac.in",
-    logo: "https://res.cloudinary.com/dz4lwydkp/image/upload/f_webp,q_80,c_limit,w_760/v1769525498/nitrutsav-2026/xfbkdu4a8jkpfpdqxrpn.png",
-    type: "Platinum Sponsor",
-  },
-  {
-    name: "OHPC LTD",
-    href: "https://www.instagram.com/ohpc_ltd/",
-    logo: "https://res.cloudinary.com/dz4lwydkp/image/upload/f_webp,q_80,c_limit,w_760/v1769958121/nitrutsav-2026/p41qkul7ckjn76k798yr.png",
-    type: "Gold Sponsor",
-  },
-  {
-    name: "SBI",
+    name: "State Bank of India",
     href: "https://www.onlinesbi.sbi/",
-    logo: "https://res.cloudinary.com/domaovjhf/image/upload/f_webp,q_80,c_limit,w_760/v1769110981/k9tkpghhnuryfdgy50gp_z4wm2x.png",
-    type: "Transaction Partner",
+    logo: "/images/sponsors/sbi-bank.jpg",
+    type: "Banking Partner",
   },
   {
-    name: "GAIL (India) Limited",
-    href: "https://gailonline.com/",
-    logo: "https://res.cloudinary.com/domaovjhf/image/upload/f_webp,q_80,c_limit,w_760/v1769110999/cwc8fvzjcirbwcdl1cgj_hsvvlc.png",
-    type: "Energy Partner",
+    name: "IDFC First Bank",
+    href: "https://www.idfcfirstbank.com/",
+    logo: "/images/sponsors/idfc-new.jpg",
+    type: "Banking Partner",
   },
   {
-    name: "Ease My Trip",
-    href: "https://www.easemytrip.com/",
-    logo: "https://res.cloudinary.com/domaovjhf/image/upload/v1769111014/ndpnhsqaoxhgluo8fkr4_q6yvjt.svg",
-    type: "Travel Partner",
+    name: "Indian Bank",
+    href: "https://www.indianbank.in/",
+    logo: "/images/sponsors/indian.jpg",
+    type: "Banking Partner",
   },
   {
-    name: "Odisha Shines",
-    href: "https://www.instagram.com/odishashines/",
-    logo: "https://res.cloudinary.com/dz4lwydkp/image/upload/f_webp,q_80,c_limit,w_760/v1769526043/nitrutsav-2026/hjif5ig5gouyskdqsa1p.jpg",
-    type: "Media Partner",
+    name: "LIC of India",
+    href: "https://licindia.in/",
+    logo: "/images/sponsors/lic.png",
+    type: "Insurance Partner",
   },
   {
-    name: "Rourkela Shines",
-    href: "https://www.instagram.com/rourkelashines/",
-    logo: "https://res.cloudinary.com/dz4lwydkp/image/upload/f_webp,q_80,c_limit,w_760/v1769526112/nitrutsav-2026/y1nfr0nwiex92ibgqat5.jpg",
-    type: "Media Partner",
+    name: "Tanishq",
+    href: "https://www.tanishq.co.in/",
+    logo: "/images/sponsors/tanishq-new-updated.jpg",
+    type: "Lifestyle Partner",
   },
+  {
+    name: "Swiggy",
+    href: "https://www.swiggy.com/",
+    logo: "/images/sponsors/swiggy.png",
+    type: "Food & Delivery Partner",
+  },
+  {
+    name: "Kays",
+    href: "#sponsors",
+    logo: "/images/sponsors/kays.png",
+    type: "Associate Partner",
+  },
+  {
+    name: "Official T-Shirt Partner",
+    href: "/merch",
+    logo: "/images/sponsors/tshirt-sponsor.png",
+    type: "Merchandise Partner",
+  },
+  {
+    name: "Rachit",
+    href: "#sponsors",
+    logo: "/images/sponsors/rachit.png",
+    type: "Event Partner",
+  },
+  {
+    name: "Rahul",
+    href: "#sponsors",
+    logo: "/images/sponsors/rahul-new.jpg",
+    type: "Event Partner",
+  },
+  {
+    name: "Che",
+    href: "#sponsors",
+    logo: "/images/sponsors/food/che.jpg",
+    type: "Food Partner",
+  },
+  {
+    name: "Meera",
+    href: "#sponsors",
+    logo: "/images/sponsors/food/meera.jpg",
+    type: "Food Partner",
+  },
+  {
+    name: "Urban",
+    href: "#sponsors",
+    logo: "/images/sponsors/food/urban.jpg",
+    type: "Food Partner",
+  },
+];
+
+export const PAST_SPONSORS: string[] = [
+  "/images/sponsors/past/sponsor(4).PNG",
+  "/images/sponsors/past/sponsor(5).PNG",
+  "/images/sponsors/past/sponsor(8).PNG",
+  "/images/sponsors/past/sponsor(9).PNG",
+  "/images/sponsors/past/sponsor(13).PNG",
+  "/images/sponsors/past/sponsor(14).PNG",
+  "/images/sponsors/past/sponsor(16).PNG",
+  "/images/sponsors/past/sponsor(17).PNG",
+  "/images/sponsors/past/sponsor(19).PNG",
+  "/images/sponsors/past/sponsor(20).PNG",
+  "/images/sponsors/past/sponsor(26).PNG",
+  "/images/sponsors/past/sponsor(27).PNG",
+  "/images/sponsors/past/sponsor(28).PNG",
+  "/images/sponsors/past/sponsor(30).PNG",
+  "/images/sponsors/past/sponsor(33).PNG",
+  "/images/sponsors/past/sponsor(34).PNG",
+  "/images/sponsors/past/sponsor(35).PNG",
+  "/images/sponsors/past/sponsor(36).PNG",
+  "/images/sponsors/past/sponsor(37).PNG",
+  "/images/sponsors/past/sponsor(40).PNG",
+  "/images/sponsors/past/sponsor(43).PNG",
+  "/images/sponsors/past/sponsor(44).PNG",
 ];
 
 export interface MerchProduct {
@@ -98,7 +141,7 @@ export const REGULAR_FIT_PRODUCTS: MerchProduct[] = [
     numericPrice: 379,
     fit: "Regular Fit",
     badge: "Bestseller",
-    description: "180 GSM breathable cotton featuring the signature NITRUTSAV '26 festival crest.",
+    description: "180 GSM breathable cotton featuring the signature IGNITIA '26 festival crest.",
     image:
       "https://lh7-rt.googleusercontent.com/formsz/AN7BsVA2aWr7kUptolRFfZkP4W9zL3sD1N8OAzl_HU5wJn1gO8tFlemdYL4s1hUcOeYB-Njd0jSz8Ak7TT9PdZHS3G3nxlYqdXh3AfGrOem7g0Ar7WimwF5N54KqK9a9deTzE3uSAoATLUG17W8ExCAUhx-eQxOIPPOj1EERU7bpQgC63fdb8hvS0nn254x0hJ9fosMYWMLIazIOgtdp=w2560?key=Z6rkVmqxgbLbKlqcvGyakw",
   },
@@ -147,7 +190,7 @@ export interface FAQItem {
 export const FAQ_ITEMS: FAQItem[] = [
   {
     category: "Registration",
-    question: "Are there any registration fees for participating in NITRUTSAV 2026 Events?",
+    question: "Are there any registration fees for participating in IGNITIA 2026 Events?",
     answer:
       "Yes, external college students pay a one-time fest registration pass fee (₹799 Base Pass or ₹999 Pass + Hostel Accommodation), which grants access to all competitions, exhibitions, workshops, and evening Pro Shows across all 3 days. Registration for NIT Rourkela students with a valid institute ID is completely free.",
   },
@@ -159,7 +202,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   },
   {
     category: "Registration",
-    question: "How do I receive my NITRUTSAV 2026 Fest Pass after payment?",
+    question: "How do I receive my IGNITIA 2026 Fest Pass after payment?",
     answer:
       "Immediately upon completing registration and verification, your unique QR-coded Digital Fest Pass (NU26-XXXX) is generated on the confirmation screen and sent to your registered Gmail address. Present this QR code along with your physical college ID card at the SAC Registration Desk upon arrival.",
   },
@@ -179,25 +222,25 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: "Events & Pro Shows",
     question: "Does one Fest Pass cover entry to Flagship Competitions and Pro Shows?",
     answer:
-      "Absolutely! Your NITRUTSAV 2026 Fest Pass unlocks participation across Flagship Events (Footloose, Breakbeats, Lalkaar, Spotlight, Fashionista, Battle of Bands), Main & Fun Club Events, Fine Arts & Photo Exhibitions, AND evening Pro Shows (Olly Esse EDM Night, Maktub, and the Grand Finale Concert).",
+      "Absolutely! Your IGNITIA 2026 Fest Pass unlocks participation across Flagship Events (Footloose, Breakbeats, Lalkaar, Spotlight, Fashionista, Battle of Bands), Main & Fun Club Events, Fine Arts & Photo Exhibitions, AND evening Pro Shows (Olly Esse EDM Night, Maktub, and the Grand Finale Concert).",
   },
   {
     category: "Events & Pro Shows",
     question: "How do team events work? Does every team member need to register?",
     answer:
-      "Yes, every individual member of a performing band, dance crew, street-play troupe, or quiz team must hold an active NITRUTSAV 2026 individual registration pass. Team formation and slot check-in are finalized via event rulebooks and on-spot verification counters.",
+      "Yes, every individual member of a performing band, dance crew, street-play troupe, or quiz team must hold an active IGNITIA 2026 individual registration pass. Team formation and slot check-in are finalized via event rulebooks and on-spot verification counters.",
   },
   {
     category: "Events & Pro Shows",
     question: "Are certificates and cash prizes awarded to winners?",
     answer:
-      "Yes! NITRUTSAV 2026 features a combined prize pool & goodies worth ₹10,00,000+, along with official SAC NIT Rourkela merit and participation certificates for finalists and winners.",
+      "Yes! IGNITIA 2026 features a combined prize pool & goodies worth ₹10,00,000+, along with official SAC NIT Rourkela merit and participation certificates for finalists and winners.",
   },
   {
     category: "NITRIMUN",
-    question: "If I register for NITRIMUN, do I need a separate NITRUTSAV pass?",
+    question: "If I register for NITRIMUN, do I need a separate IGNITIA pass?",
     answer:
-      "No! Registering as a delegate for NITRIMUN 2026 automatically grants you full complimentary access to NITRUTSAV 2026 evening Pro Shows and cultural showcases—you do not need to purchase a separate fest pass.",
+      "No! Registering as a delegate for NITRIMUN 2026 automatically grants you full complimentary access to IGNITIA 2026 evening Pro Shows and cultural showcases—you do not need to purchase a separate fest pass.",
   },
   {
     category: "NITRIMUN",

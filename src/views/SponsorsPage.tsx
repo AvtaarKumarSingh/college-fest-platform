@@ -1,7 +1,9 @@
+"use client";
+
 import { useState } from "react";
 import { toast } from "sonner";
 import { ExternalLink, Handshake, Check } from "lucide-react";
-import { SPONSORS_LIST } from "../data/festContent";
+import { SPONSORS_LIST, PAST_SPONSORS } from "../data/festContent";
 import { SPECIAL_IMAGES, BROCHURE_URL } from "../data/siteConfig";
 import {
   SectionHeading,
@@ -37,7 +39,7 @@ export default function SponsorsPage() {
       return;
     }
     setSent(true);
-    toast.success("Sponsorship proposal request sent to NITRUTSAV Corporate Team!");
+    toast.success("Sponsorship proposal request sent to IGNITIA Corporate Team!");
   };
 
   return (
@@ -122,12 +124,37 @@ export default function SponsorsPage() {
             );
           })}
         </div>
+
+        {/* Past Sponsors */}
+        <div className="flex flex-col items-center gap-10 w-full mt-4">
+          <Reveal>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-berkshire tracking-wider text-white drop-shadow-[0_0_18px_rgba(251,34,158,0.45)] text-center">
+              Past Sponsors
+            </h2>
+          </Reveal>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6 w-full px-2">
+            {PAST_SPONSORS.map((logo, idx) => (
+              <Reveal key={logo} delay={(idx % 6) * 0.04}>
+                <div className="h-[100px] sm:h-[115px] rounded-xl bg-white/90 hover:bg-white border border-white/20 hover:border-[#fb229e] transition-all duration-300 flex items-center justify-center p-4 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+                  <img
+                    decoding="async"
+                    loading="lazy"
+                    src={logo}
+                    alt={`Past sponsor ${idx + 1}`}
+                    className="max-w-[85%] max-h-[80%] object-contain"
+                  />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Partner With Us Modal */}
       <Dialog open={showSponsorModal} onClose={() => setShowSponsorModal(false)} title="Sponsorship inquiry" className="max-w-lg p-6 sm:p-8 space-y-5 font-inria">
                 <h3 className="text-2xl font-calistoga text-white pr-10">
-                  Collaborate With NITRUTSAV
+                  Collaborate With IGNITIA
                 </h3>
 
                 {sent ? (

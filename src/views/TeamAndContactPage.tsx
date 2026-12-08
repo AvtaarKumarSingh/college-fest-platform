@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import {
   Phone,
   Mail,
-  Copy,
   Check,
   Send,
   Train,
@@ -16,10 +15,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  CONVENORS,
   CORE_ORGANIZING_TEAM,
   INSTITUTE_INFO,
-  type ContactPerson,
 } from "../data/siteConfig";
 import {
   SectionHeading,
@@ -27,77 +24,6 @@ import {
   TiltCard,
   MainButton,
 } from "../components/ui/Primitives";
-
-function ConvenorCircleCard({ contact }: { contact: ContactPerson }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(contact.phone);
-    setCopied(true);
-    toast.success(`Copied ${contact.name}'s phone number!`);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <TiltCard className="flex flex-col items-center text-center group">
-      <div
-        className="relative flex justify-center items-center h-[11rem] w-[11rem] sm:h-[13rem] sm:w-[13rem] lg:h-[14.5rem] lg:w-[14.5rem] mb-5 rounded-full p-1.5 shadow-[0_0_40px_rgba(251,34,158,0.28)] group-hover:shadow-[0_0_55px_rgba(251,34,158,0.5)] transition-shadow duration-500"
-        style={{
-          background:
-            "linear-gradient(73deg, #FFFABE, #E7581F, #8D2357, #055A44, #FB229E, #9906BE, #FFF)",
-        }}
-      >
-        <div className="relative w-full h-full rounded-full overflow-hidden bg-black">
-          {contact.image ? (
-            <img decoding="async" loading="lazy"
-              src={contact.image}
-              alt={contact.name}
-              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center font-berry text-4xl text-white">
-              {contact.name.charAt(0)}
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="space-y-1 font-inria">
-        <h3 className="text-white font-bold text-lg sm:text-xl lg:text-2xl">
-          {contact.name}
-        </h3>
-        <p className="text-[#fffabe] text-sm sm:text-base font-semibold">
-          {contact.role}
-        </p>
-        {contact.committee && (
-          <p className="text-white/65 text-xs sm:text-sm">{contact.committee}</p>
-        )}
-
-        <div className="flex items-center justify-center gap-2 pt-2">
-          <a
-            href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors"
-          >
-            <Phone className="w-3.5 h-3.5 text-[#fb229e]" />
-            <span>{contact.phone}</span>
-          </a>
-          <button
-            type="button"
-            onClick={handleCopy}
-            title="Copy Phone Number"
-            className="p-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer"
-          >
-            {copied ? (
-              <Check className="w-3.5 h-3.5 text-[#4ADE80]" />
-            ) : (
-              <Copy className="w-3.5 h-3.5" />
-            )}
-          </button>
-        </div>
-      </div>
-    </TiltCard>
-  );
-}
 
 function InteractiveContactForm() {
   const [form, setForm] = useState({
@@ -115,7 +41,7 @@ function InteractiveContactForm() {
       return;
     }
     setSubmitted(true);
-    toast.success("Message sent to Team NITRUTSAV! We'll reply within 24 hours.");
+    toast.success("Message sent to Team IGNITIA! We'll reply within 24 hours.");
   };
 
   return (
@@ -127,7 +53,7 @@ function InteractiveContactForm() {
           </h3>
           <p className="text-sm font-inria text-white/70">
             Have questions about contingent bookings, sponsorships, or events? Write to{" "}
-            <span className="text-[#fffabe]">team@nitrutsav.in</span>
+            <span className="text-[#fffabe]">yapranjal31@gmail.com</span>
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-xs font-inria font-bold self-start">
@@ -149,7 +75,7 @@ function InteractiveContactForm() {
           </h4>
           <p className="text-white/80 max-w-md mx-auto">
             Your inquiry regarding <strong>{form.subject}</strong> has been logged by the
-            NITRUTSAV 2026 Secretariat. Our team will respond to{" "}
+            IGNITIA 2026 Secretariat. Our team will respond to{" "}
             <span className="text-[#fffabe]">{form.email}</span> shortly.
           </p>
           <button
@@ -219,7 +145,7 @@ function InteractiveContactForm() {
               rows={4}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              placeholder="Tell us how we can help you prepare for NITRUTSAV 2026..."
+              placeholder="Tell us how we can help you prepare for IGNITIA 2026..."
               className="input-field w-full px-4 py-3 text-sm resize-none"
             />
           </div>
@@ -242,7 +168,7 @@ const FEST_WINGS = [
   { name: "Sponsorship & PR", desc: "Corporate alliances, artist relations, and national campus ambassador network." },
   { name: "Hospitality & Accommodation", desc: "24/7 outstation reception desk, hostel stays, and participant support." },
   { name: "Content & Literary Curation", desc: "Theme storytelling, rulebooks, press releases, and literary showcases." },
-  { name: "Technical Team (DSC NITR)", desc: "Engineering the official Nitrutsav web experience, QR passes & live portals." },
+  { name: "Technical Team (Ignitia Tech Team)", desc: "Engineering the official Ignitia web experience, QR passes & live portals." },
 ];
 
 export function TeamPage() {
@@ -265,22 +191,9 @@ export function TeamPage() {
       <div className="fixed inset-0 w-full h-full bg-black/62 pointer-events-none [mask-image:radial-gradient(circle_at_center,transparent_25%,black_85%)] -z-10" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-8 space-y-24">
-        {/* Convenors */}
+        {/* Developer Team */}
         <section id="contact" className="scroll-mt-28">
-          <SectionHeading title="Fest Convenors" containerClassName="mb-16" />
-
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-14 sm:gap-24 lg:gap-36">
-            {CONVENORS.map((conv, idx) => (
-              <Reveal key={conv.id} delay={idx * 0.1}>
-                <ConvenorCircleCard contact={conv} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {/* Core Organizing Team */}
-        <section>
-          <SectionHeading title="Organising Team" containerClassName="mb-14" />
+          <SectionHeading title="Developer Team" containerClassName="mb-14" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {CORE_ORGANIZING_TEAM.map((member, idx) => (
@@ -386,12 +299,6 @@ export function ContactPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
         <SectionHeading title="Contact Us" containerClassName="mb-12" />
-
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-14 sm:gap-24 lg:gap-36">
-          {CONVENORS.map((conv) => (
-            <ConvenorCircleCard key={conv.id} contact={conv} />
-          ))}
-        </div>
 
         {/* How to Reach NIT Rourkela */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">

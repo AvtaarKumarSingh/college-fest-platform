@@ -46,7 +46,7 @@ const IMAGES_TO_PRELOAD = [
   HERO_IMAGES.logo,
 ];
 
-function NitrutsavPreloaderText({
+function IgnitiaPreloaderText({
   onAnimationComplete,
 }: {
   onAnimationComplete: () => void;
@@ -63,7 +63,7 @@ function NitrutsavPreloaderText({
         >
           <img
             src={LOADER_IMAGES.filledSvg}
-            alt="Nitrutsav Filled"
+            alt="Ignitia Filled"
             className="w-full h-full object-contain"
           />
         </motion.div>
@@ -71,7 +71,7 @@ function NitrutsavPreloaderText({
         <div className="absolute inset-0 pointer-events-none">
           <img
             src={LOADER_IMAGES.outlineSvg}
-            alt="Nitrutsav Outline"
+            alt="Ignitia Outline"
             className="w-full h-full object-contain"
           />
         </div>
@@ -216,7 +216,7 @@ export default function HomePage() {
   return (
     <div className="relative w-full overflow-x-hidden bg-[#05020a]">
       {/* =====================================================
-          PRELOADER OVERLAY (Original nitrutsav.in Experience)
+          PRELOADER OVERLAY (Original ignitia.in Experience)
           ===================================================== */}
       {mounted && createPortal(<AnimatePresence>
         {showPreloader && (
@@ -228,7 +228,7 @@ export default function HomePage() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.38, ease: "easeOut" }}
             onClick={() => handleEnterCarnival()}
-            role="dialog" aria-label="Welcome to NITRUTSAV" aria-modal="true" data-lenis-prevent className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white cursor-pointer select-none overflow-hidden"
+            role="dialog" aria-label="Welcome to IGNITIA" aria-modal="true" data-lenis-prevent className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white cursor-pointer select-none overflow-hidden"
           >
             <img
               src={LOADER_IMAGES.background}
@@ -251,7 +251,7 @@ export default function HomePage() {
 
             <div className="relative z-20 w-[84vw] max-w-[640px] flex flex-col items-center">
               <div className="w-full aspect-[1146/303]">
-                <NitrutsavPreloaderText
+                <IgnitiaPreloaderText
                   onAnimationComplete={() => setTextAnimDone(true)}
                 />
               </div>
@@ -316,7 +316,7 @@ export default function HomePage() {
       <div className="relative z-20 py-3.5 border-y border-white/15 bg-gradient-to-r from-[#8d2357]/50 via-[#055a44]/40 to-[#9906be]/50 backdrop-blur-md">
         <AmbientMarquee speed={30} gradient={false} autoFill>
           <div className="flex items-center gap-8 px-4 font-berry tracking-widest text-sm md:text-lg uppercase text-white">
-            <span className="text-[#fffabe]">✦ NITRUTSAV 2026</span>
+            <span className="text-[#fffabe]">✦ IGNITIA 2026</span>
             <span>CARNIVAL OF COLORS</span>
             <span className="text-[#fb229e]">✦ ODISHA&apos;S LARGEST CULTURAL FEST</span>
             <span>50+ EVENTS &amp; PRO SHOWS</span>
@@ -404,7 +404,7 @@ export default function HomePage() {
                   Where Literature, Rhythm, Drama &amp; Chromatic Magic Collide
                 </h3>
                 <p className="font-inria text-base sm:text-lg text-white/85 leading-relaxed">
-                  NITRUTSAV&apos;26 is the annual literary and cultural extravaganza of NIT Rourkela
+                  IGNITIA&apos;26 is the annual literary and cultural extravaganza of NIT Rourkela
                   and Odisha&apos;s largest student-held cultural festival. Bringing together
                   performers, poets, dancers, filmmakers, and debaters from across India, this
                   three-day Carnival of Colors transforms the lush NITR campus into an unforgettable
@@ -434,8 +434,8 @@ export default function HomePage() {
                 <div className="video-card-body aspect-video w-full overflow-hidden rounded-2xl shadow-[0_0_50px_rgba(231,88,31,0.2)]">
                   <iframe loading="lazy"
                     className="w-full h-full rounded-xl border-0"
-                    src="https://www.youtube.com/embed/tf1e1E3EwZE"
-                    title="NITRUTSAV Official Theme & Aftermovie"
+                    src="https://www.youtube.com/embed/S8imj1ZuAl0"
+                    title="IGNITIA Official Theme & Aftermovie"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                   />
@@ -626,7 +626,7 @@ export default function HomePage() {
                   <p className="font-inria text-white/80 text-base md:text-lg leading-relaxed">
                     Hosted by Cognizen, simulate UNGA DISEC, UNHRC, ECOSOC, AIPPM, Overnight Crisis
                     Committees, International Press &amp; Constitutional Moot Court. Includes
-                    complimentary full NITRUTSAV 2026 access!
+                    complimentary full IGNITIA 2026 access!
                   </p>
                 </div>
                 <div>
@@ -649,7 +649,7 @@ export default function HomePage() {
                   </h3>
                   <p className="font-inria text-white/80 text-base md:text-lg leading-relaxed">
                     Wear the Carnival of Colors! Grab limited-edition 240 GSM Heavyweight Oversized
-                    and Regular-Fit NITRUTSAV&apos;26 tees starting at just ₹379/-.
+                    and Regular-Fit IGNITIA&apos;26 tees starting at just ₹379/-.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-4">

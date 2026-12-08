@@ -159,7 +159,7 @@ export default function MunRegisterPage() {
                 </h1>
                 <p className="text-[#fffabe] text-base sm:text-lg font-inria">
                   Note: Registering for NITRIMUN automatically grants full complimentary access to
-                  NITRUTSAV 2026 &amp; Pro Shows!
+                  IGNITIA 2026 &amp; Pro Shows!
                 </p>
 
                 <div className="py-3 sm:p-6 md:p-8 text-left space-y-4 text-white/80 font-inria leading-relaxed max-w-4xl mx-auto">
@@ -664,7 +664,7 @@ export default function MunRegisterPage() {
                   <span className="text-white text-right">{portfolio}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-white/60">NITRUTSAV Pro Shows</span>
+                  <span className="text-white/60">IGNITIA Pro Shows</span>
                   <span className="text-[#4ADE80] font-bold flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" /> Included Free
                   </span>
