@@ -26,7 +26,7 @@ export const DUMMY_EVENTS: DummyEventSeed[] = [
     title: 'Lalkaar — Street Play Championship',
     subtitle: 'High-impact Nukkad Natak stories performed live in the open courtyard.',
     category: 'Flagship Events',
-    venue: 'SAC Courtyard Arena',
+    venue: 'AA Ground',
     start_time: '2026-02-07T10:00:00+05:30',
     end_time: '2026-02-07T14:00:00+05:30',
     fee_paise: 5000,
@@ -47,7 +47,7 @@ export const DUMMY_EVENTS: DummyEventSeed[] = [
     title: 'Breakbeats — All-Style Street Dance',
     subtitle: '1v1 & 3v3 cyphers featuring Hip-Hop, Popping, Locking, and Krump.',
     category: 'Flagship Events',
-    venue: 'LA Lawns Amphitheatre',
+    venue: 'R Block Ground',
     start_time: '2026-02-07T15:00:00+05:30',
     end_time: '2026-02-07T19:00:00+05:30',
     fee_paise: 5000,
@@ -68,7 +68,7 @@ export const DUMMY_EVENTS: DummyEventSeed[] = [
     title: 'Euphony Live — Pro Show Night',
     subtitle: 'An electrifying concert evening under the stars with live bands & DJ.',
     category: 'Pro Shows',
-    venue: 'Dilip Tirkey Stadium (DTS)',
+    venue: 'Rangmanch',
     start_time: '2026-02-08T19:00:00+05:30',
     end_time: '2026-02-08T22:30:00+05:30',
     fee_paise: 5000,
@@ -89,10 +89,10 @@ export const DUMMY_EVENTS: DummyEventSeed[] = [
     title: 'Spotlight — Solo Monoact',
     subtitle: 'Command the stage alone with voice, emotion, and dramatic storytelling.',
     category: 'Main Events',
-    venue: 'Bhubaneswar Behera Auditorium',
+    venue: 'PSIT Auditorium',
     start_time: '2026-02-06T14:30:00+05:30',
     end_time: '2026-02-06T17:30:00+05:30',
-    fee_paise: 5000,
+    fee_paise: 100,
     currency: 'INR',
     capacity: 80,
     is_team_event: false,
@@ -110,7 +110,7 @@ export const DUMMY_EVENTS: DummyEventSeed[] = [
     title: 'Neon Nexus — Campus Treasure Hunt',
     subtitle: 'Decode cryptic clues across campus landmarks in a race against time.',
     category: 'Fun Events',
-    venue: 'Main Building Quadrangle',
+    venue: 'AA Ground',
     start_time: '2026-02-06T16:00:00+05:30',
     end_time: '2026-02-06T18:30:00+05:30',
     fee_paise: 5000,
@@ -131,7 +131,7 @@ export const DUMMY_EVENTS: DummyEventSeed[] = [
     title: 'FutureCraft — AI & Robotics Workshop',
     subtitle: 'Hands-on session building autonomous bots and computer-vision demos.',
     category: 'Workshops and Exhibition',
-    venue: 'TIIR Seminar Hall',
+    venue: 'CSIT Seminar Hall',
     start_time: '2026-02-08T10:30:00+05:30',
     end_time: '2026-02-08T13:30:00+05:30',
     fee_paise: 5000,
@@ -157,6 +157,20 @@ export const EVENT_IMAGE_MAP: Record<string, string> = {
   'neon-treasure-hunt': '/images/events/neon-treasure-hunt.jpg',
   'ai-robotics-expo': '/images/events/ai-robotics-expo.jpg',
 };
+
+export const EVENT_ORGANIZER_MAP: Record<string, string> = {
+  'lalkaar-street-play': 'Navrang Club',
+  'breakbeats-dance-battle': 'Disha Club',
+  'euphony-pro-night': 'Prayas Club',
+  'spotlight-monoact': 'Baston Club',
+  'neon-treasure-hunt': 'Energy Club',
+  'ai-robotics-expo': 'Algo Club',
+};
+
+export function getEventOrganizer(slug: string, explicitOrganizer?: string | null): string {
+  if (explicitOrganizer) return explicitOrganizer;
+  return EVENT_ORGANIZER_MAP[slug] || 'Disha Club';
+}
 
 export function getEventImage(slug: string, explicitUrl?: string | null): string {
   if (explicitUrl) return explicitUrl;

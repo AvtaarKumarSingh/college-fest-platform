@@ -104,51 +104,6 @@ export function CarnivalLightStrings() {
 }
 
 /* =====================================================
-   FLOATING CHROMATIC MOTES FOR PRELOADER
-   ===================================================== */
-const MOTES = [
-  { left: "12%", size: 8, color: "#E7581F", dur: 4.5, delay: 0 },
-  { left: "24%", size: 10, color: "#FB229E", dur: 5.2, delay: 0.4 },
-  { left: "38%", size: 6, color: "#9906BE", dur: 4.8, delay: 0.8 },
-  { left: "52%", size: 9, color: "#055A44", dur: 5.5, delay: 0.2 },
-  { left: "66%", size: 7, color: "#F3BC16", dur: 4.3, delay: 0.6 },
-  { left: "78%", size: 11, color: "#8D2357", dur: 5.0, delay: 0.3 },
-  { left: "88%", size: 8, color: "#FB229E", dur: 4.7, delay: 0.9 },
-];
-
-export function PreloaderSparks() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden z-10">
-      {MOTES.map((m, idx) => (
-        <motion.span
-          key={idx}
-          initial={{ y: "105vh", opacity: 0, scale: 0.6 }}
-          animate={{
-            y: "-10vh",
-            opacity: [0, 0.65, 0.65, 0],
-            scale: [0.6, 1.15, 0.8],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: m.dur,
-            delay: m.delay,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          style={{
-            left: m.left,
-            width: m.size,
-            height: m.size,
-            backgroundColor: m.color,
-          }}
-          className="absolute rounded-full blur-[0.5px]"
-        />
-      ))}
-    </div>
-  );
-}
-
-/* =====================================================
    FLOATING SCROLL-TO-TOP & SOUND QUICK DOCK
    ===================================================== */
 export function FloatingControls() {

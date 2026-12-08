@@ -1,4 +1,4 @@
-name = "ignitia-fest-platform"
+name = "ignitia"
 main = ".open-next/worker.js"
 compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]

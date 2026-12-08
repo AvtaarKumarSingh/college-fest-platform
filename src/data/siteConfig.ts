@@ -4,7 +4,7 @@ export const BROCHURE_URL =
 export const HERO_IMAGES = {
   mainBackground:
     "https://res.cloudinary.com/domaovjhf/image/upload/v1767961255/nitrutsav-2026/pmlogcv1tcfjwujylf19.webp",
-  girl: "/images/hero-performer.webp",
+  girl: "/images/mata.png",
   background:
     "/images/hero-scene.webp",
   backgroundMobile:
@@ -15,18 +15,9 @@ export const HERO_IMAGES = {
     "/images/hero-owl.webp",
   peacockLeft:
     "/images/hero-peacock.webp",
-  logo: "/images/hero-wordmark.webp",
+  logo: "/images/hero.svg",
   editionLogo:
     "https://res.cloudinary.com/domaovjhf/image/upload/v1767961238/Edition_Logo_jjz1jx.svg",
-} as const;
-
-export const LOADER_IMAGES = {
-  background:
-    "/images/intro-paper.webp",
-  inkSplash:
-    "https://res.cloudinary.com/domaovjhf/image/upload/v1767961265/ink-spread-5_bges7b.gif",
-  filledSvg: "/f1.svg",
-  outlineSvg: "/o1.svg",
 } as const;
 
 export const PARALLAX_MOUSE = {
@@ -54,7 +45,7 @@ export const TRANSITIONS = {
 
 export const NAVBAR_IMAGES = {
   mobileLogo:
-    "/images/nav-mark.webp",
+    "/images/splash-icon.png",
   categoryIcon:
     "https://res.cloudinary.com/domaovjhf/image/upload/v1767961284/nitrutsav-2026/fiygqmrv2lnxvth7yetd.webp",
 };
@@ -80,7 +71,7 @@ export const FOOTER_IMAGES = {
     "/images/footer-mandala.webp",
   background:
     "https://res.cloudinary.com/domaovjhf/image/upload/v1767961269/nitrutsav-2026/fnbnrf0nstqqbw1peoaq.webp",
-  logo: "https://res.cloudinary.com/domaovjhf/image/upload/v1767961270/nitrutsav-2026/fd86fetpf7gqajn0pb43.svg",
+  logo: "/images/hero.svg",
 };
 
 export const FOOTER_LINKS = {

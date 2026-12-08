@@ -132,7 +132,7 @@ export const REGULAR_FIT_PRODUCTS: MerchProduct[] = [
     badge: "Carnival Edition",
     description: "180 GSM bio-washed combed cotton with Carnival of Colors chromatic artwork.",
     image:
-      "https://lh7-rt.googleusercontent.com/formsz/AN7BsVC4nCms5OYiljIBED13KTsQSSsrJAUSFtPv2FO3PO5ipONv30fv42D0GAAhr0Epft8G3B1mZqBRVtNz0qbHSgS-us4eV8wPD2g6NVzWaPZ9uqRJCfcm9SeyifHFYLeAEOK9snXT8RJNeS5jNLsdEK52fPwW7BUsMNdUzT-PLP5edtCyE17Jdx97KriTV3DrwUzaF-tpUisDhjM=w2560?key=Z6rkVmqxgbLbKlqcvGyakw",
+      "/images/tshirt.jpg",
   },
   {
     id: 2,
@@ -143,7 +143,7 @@ export const REGULAR_FIT_PRODUCTS: MerchProduct[] = [
     badge: "Bestseller",
     description: "180 GSM breathable cotton featuring the signature IGNITIA '26 festival crest.",
     image:
-      "https://lh7-rt.googleusercontent.com/formsz/AN7BsVA2aWr7kUptolRFfZkP4W9zL3sD1N8OAzl_HU5wJn1gO8tFlemdYL4s1hUcOeYB-Njd0jSz8Ak7TT9PdZHS3G3nxlYqdXh3AfGrOem7g0Ar7WimwF5N54KqK9a9deTzE3uSAoATLUG17W8ExCAUhx-eQxOIPPOj1EERU7bpQgC63fdb8hvS0nn254x0hJ9fosMYWMLIazIOgtdp=w2560?key=Z6rkVmqxgbLbKlqcvGyakw",
+      "/images/tshirt.jpg",
   },
 ];
 
@@ -157,7 +157,7 @@ export const OVERSIZED_PRODUCTS: MerchProduct[] = [
     badge: "240 GSM Heavyweight",
     description: "240 GSM French-terry drop-shoulder silhouette with high-density puff & screen print.",
     image:
-      "https://lh7-rt.googleusercontent.com/formsz/AN7BsVA5UN-GdlW6bN5tSPoH079R4VzAZaWoa3cwWT21FGvFuBlqXx9gnA97j83iCioSdu4mmR0z13h4WDXII9uuwPWrvlEA8qIROikUC0tsoOqwBE7ILIpo2q4pN1s8FUZcs5XQvbjGWo8w10aXCDgx-B7AIBA9It46Oier_3XfO27HimNiKv_VJplCeT1aSr36r1gAhC_j9TF2bvQ=w1600?key=Z6rkVmqxgbLbKlqcvGyakw",
+      "/images/tshirt.jpg",
   },
   {
     id: 4,
@@ -168,7 +168,7 @@ export const OVERSIZED_PRODUCTS: MerchProduct[] = [
     badge: "Limited Drop",
     description: "240 GSM relaxed street-cut tee inspired by PSIT Kanpur's grandest Carnival of Colors.",
     image:
-      "https://lh7-rt.googleusercontent.com/formsz/AN7BsVDfYeE0qtjRAzI7wbEgMA6oDlz_Ae9UIwjX1143iEiktSpOwGnQNAhi03JjbSNYM0E4YiQTW4iBlmw5q6eaRFY1kbK2GGGxF6rK-s1PouLH2lQCZF0_XOp1PW2WR1iAcgSOeBYGWYzAwdtrYUqYvqiEiDxu2JG-doRLIpBKfhB9057HFb_JiaTUfS0TacXfzEGA337mvwRmz8Hj=w1600?key=Z6rkVmqxgbLbKlqcvGyakw",
+      "/images/tshirt.jpg",
   },
 ];
 

@@ -55,7 +55,7 @@ export default function SponsorsPage() {
         <div className="text-center space-y-5 max-w-3xl">
           <SectionHeading title="Our Sponsors" />
           <p className="font-inria text-base sm:text-lg text-white/80">
-            Powering Eastern India&apos;s grandest Literary &amp; Cultural Carnival at NIT Rourkela.
+            Powering PSIT Kanpur&apos;s grandest Literary &amp; Cultural Carnival.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-1">
             <button

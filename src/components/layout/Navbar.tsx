@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, Ticket, Volume2, VolumeX } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { NAV_ITEMS, NAVBAR_IMAGES } from "@/data/siteConfig";
+import { NAV_ITEMS } from "@/data/siteConfig";
 import { useAudio, useEventCategory, useRegistrationState } from "@/contexts/AppContexts";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Dialog } from "@/components/ui/Dialog";
@@ -49,8 +49,7 @@ export function Navbar() {
       <header className={`site-nav ${scrolled ? "site-nav--scrolled" : ""}`}>
         <div className="nav-inner">
           <Link href="/" className="nav-brand" aria-label="Ignitia home">
-            <img src={NAVBAR_IMAGES.mobileLogo} alt="" width="38" height="38" />
-            <span>IGNITIA<small>THE CARNIVAL / 2026</small></span>
+            <img src="/images/ignitia.png" alt="Ignitia" className="h-9 w-auto object-contain" />
           </Link>
 
           <nav className="desktop-nav" aria-label="Main navigation">

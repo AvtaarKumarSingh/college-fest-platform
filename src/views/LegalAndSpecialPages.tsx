@@ -191,9 +191,9 @@ export function RefundPolicyPage() {
 
       <h2 className="text-xl font-bold text-white pt-2">Pricing</h2>
       <p>
-        The registration fees for Ignitia 2026 apply to all students from outside NIT Rourkela.
+        The registration fees for Ignitia 2027 apply to all students from outside PSIT Kanpur.
         This fee grants access to events, workshops, exhibitions, and Pro Shows during the fest. For
-        students of NIT Rourkela with a valid institute identity card, registration is completely
+        students of PSIT Kanpur with a valid institute identity card, registration is completely
         free.
       </p>
 
@@ -243,7 +243,7 @@ export function CodeOfConductPage() {
       <p>
         This Code of Conduct outlines our expectations for all participants, performers, delegates,
         and visitors at Ignitia 2026. We are committed to providing a welcoming, safe, and
-        inclusive environment for everyone at NIT Rourkela.
+        inclusive environment for everyone at PSIT Kanpur.
       </p>
 
       <h2 className="text-xl font-bold text-white pt-2">Expected Behavior</h2>

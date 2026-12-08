@@ -22,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Berkshire+Swash&family=Calistoga&family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
           rel="stylesheet"
         />
+        <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
       </head>
       <body className="bg-black text-white antialiased selection:bg-[#fb229e]/40 selection:text-white">
         <AppShell>{children}</AppShell>

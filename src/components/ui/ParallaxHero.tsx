@@ -94,12 +94,11 @@ export default function ParallaxHero({ active }: { active: boolean }) {
             animate={{ opacity: active ? 1 : 0, y: active ? 0 : 16 }}
             transition={{ duration: reduced ? 0 : 0.7, delay: 0.1 }}
           >
-            <p className="hero-edition">NIT ROURKELA <span aria-hidden="true">/</span> FEB 06 - 08, 2026</p>
+            <p className="hero-edition">PSIT KANPUR <span aria-hidden="true">/</span> FEB 06 - 08, 2027</p>
             <h1 className="hero-wordmark">
               <span className="sr-only">IGNITIA 2026</span>
               <img src={HERO_IMAGES.logo} alt="" fetchPriority="high" decoding="async" />
             </h1>
-            <p className="hero-tagline">A carnival of colors. A celebration of you.</p>
           </motion.div>
         </Layer>
       </div>

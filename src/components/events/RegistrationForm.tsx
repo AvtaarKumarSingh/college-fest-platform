@@ -83,13 +83,99 @@ export function RegistrationForm({
             data.registrationCode
           )}&ticket=${encodeURIComponent(data.ticketNumber || '')}`
         );
-      } else {
-        router.push(
-          `/registration/confirmation?registrationId=${data.registrationId}&code=${encodeURIComponent(
-            data.registrationCode
-          )}&pendingPayment=true`
-        );
+        return;
       }
+
+      const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      if (!keyId) {
+        setError('Razorpay public key is not configured.');
+        setLoading(false);
+        return;
+      }
+
+      if (!window.Razorpay) {
+        setError('Razorpay SDK failed to load. Please refresh and try again.');
+        setLoading(false);
+        return;
+      }
+
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: feePaise,
+          currency: data.currency || 'INR',
+          receipt: data.registrationCode,
+        }),
+      });
+
+      const orderData = await orderRes.json();
+      if (!orderRes.ok) {
+        setError(orderData?.error || 'Could not create payment order.');
+        setLoading(false);
+        return;
+      }
+
+      const rzp = new window.Razorpay({
+        key: orderData.key_id || keyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: 'Ignitia 2026',
+        description: `Event Registration (${data.registrationCode})`,
+        order_id: orderData.order_id,
+        prefill: {
+          name: fullName,
+          email,
+          contact: phone || undefined,
+        },
+        handler: async (response: {
+          razorpay_payment_id: string;
+          razorpay_order_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+                registrationId: data.registrationId,
+              }),
+            });
+
+            const verifyData = await verifyRes.json();
+            if (!verifyRes.ok || !verifyData.verified) {
+              setError(verifyData?.error || 'Payment signature verification failed.');
+              setLoading(false);
+              return;
+            }
+
+            window.location.assign(
+              `/registration/confirmation?registrationId=${data.registrationId}&code=${encodeURIComponent(
+                data.registrationCode
+              )}&ticket=${encodeURIComponent(verifyData.ticketNumber || '')}`
+            );
+          } catch {
+            setError('Failed to verify payment with server.');
+            setLoading(false);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+            setError('Payment cancelled. You can try again.');
+          },
+        },
+      });
+
+      rzp.on('payment.failed', (response: { error?: { description?: string } }) => {
+        setLoading(false);
+        setError(response?.error?.description || 'Payment failed. Please try again.');
+      });
+
+      rzp.open();
     } catch {
       setError('Network error. Please try again.');
       setLoading(false);

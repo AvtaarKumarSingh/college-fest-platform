@@ -7,7 +7,7 @@ import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
 	worker: {
-		name: "ignitia-fest-platform",
+		name: "ignitia",
 		compatibilityDate: "2025-01-01",
 		compatibilityFlags: [
 			"nodejs_compat",

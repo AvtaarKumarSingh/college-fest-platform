@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { createServiceClient } from '@/lib/supabase/server';
 import { RegistrationForm, type DynamicField } from '@/components/events/RegistrationForm';
 import { ALL_EVENTS } from '@/data/eventsData';
-import { getEventImage } from '@/lib/events/dummyEvents';
+import { getEventImage, getEventOrganizer } from '@/lib/events/dummyEvents';
 import { Calendar, MapPin, Users, Ticket, ShieldCheck } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -154,9 +154,14 @@ export default async function EventDetailPage({
               <div className="absolute inset-0 bg-gradient-to-t from-[#12041f] via-[#12041f]/40 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <span className="inline-block rounded-full bg-[#fb229e]/25 border border-[#fb229e]/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#fb229e] backdrop-blur-md">
-                    {event.category}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-block rounded-full bg-[#fb229e]/25 border border-[#fb229e]/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#fb229e] backdrop-blur-md">
+                      {event.category}
+                    </span>
+                    <span className="inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-md">
+                      {getEventOrganizer(event.slug, event.organizer ?? event.club)}
+                    </span>
+                  </div>
                   <h1 className="mt-2 font-calistoga text-3xl tracking-tight text-white sm:text-4xl">
                     {event.title}
                   </h1>

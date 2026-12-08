@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useRef, useState, useCallback, useMemo } from "react";
+import React, { createContext, useContext, useRef, useState, useCallback, useMemo, useEffect } from "react";
 import { EVENT_CATEGORIES } from "../data/eventsData";
 
 /* =====================================================
@@ -40,6 +40,37 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     if (isPlaying) pause();
     else play();
   }, [isPlaying, pause, play]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const removeUnlockListeners = () => {
+      window.removeEventListener("pointerdown", unlockAndPlay);
+      window.removeEventListener("keydown", unlockAndPlay);
+    };
+
+    const unlockAndPlay = () => {
+      removeUnlockListeners();
+      audio.volume = 0.35;
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    };
+
+    audio.volume = 0.35;
+    audio
+      .play()
+      .then(() => setIsPlaying(true))
+      .catch(() => {
+        setIsPlaying(false);
+        window.addEventListener("pointerdown", unlockAndPlay, { once: true });
+        window.addEventListener("keydown", unlockAndPlay, { once: true });
+      });
+
+    return removeUnlockListeners;
+  }, []);
 
   const value = useMemo(() => ({ play, pause, toggle, isPlaying }), [play, pause, toggle, isPlaying]);
 

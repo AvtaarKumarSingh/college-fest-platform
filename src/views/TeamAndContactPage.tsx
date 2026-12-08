@@ -300,13 +300,13 @@ export function ContactPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
         <SectionHeading title="Contact Us" containerClassName="mb-12" />
 
-        {/* How to Reach NIT Rourkela */}
+        {/* How to Reach PSIT Kanpur */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {[
             {
               icon: Train,
               title: "By Rail — Rourkela Jn (ROU)",
-              desc: "7 km from NIT Rourkela Main Gate on the Mumbai–Howrah main line. Auto-rickshaws & Mo Bus #108 run every 15 mins.",
+              desc: "Kanpur Central Railway Station — ~18 km from PSIT Kanpur (Bhauti Pratappur) via NH-19.",
             },
             {
               icon: Plane,

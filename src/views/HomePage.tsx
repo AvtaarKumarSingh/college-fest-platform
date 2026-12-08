@@ -1,6 +1,5 @@
 "use client";
-import { useState, useEffect, useCallback, useRef } from "react";
-import { createPortal } from "react-dom";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -17,15 +16,12 @@ import {
   HelpCircle,
 } from "lucide-react";
 import {
-  HERO_IMAGES,
-  LOADER_IMAGES,
   BROCHURE_URL,
 } from "../data/siteConfig";
 import { FLAGSHIP_EVENTS, PRO_SHOWS } from "../data/eventsData";
 import { FEST_TIMELINE, SPONSORS_LIST } from "../data/festContent";
 import {
   useEventCategory,
-  useRegistrationState,
 } from "../contexts/AppContexts";
 import {
   PaintButton,
@@ -35,180 +31,17 @@ import {
   TiltCard,
   AnimatedCounter,
 } from "../components/ui/Primitives";
-import { PreloaderSparks } from "../components/ui/FloatingControls";
 import ParallaxHero from "../components/ui/ParallaxHero";
-import { useScrollLock } from "../contexts/ScrollContext";
 import Lines from "../components/svg/Lines";
-
-const IMAGES_TO_PRELOAD = [
-  typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? HERO_IMAGES.backgroundMobile : HERO_IMAGES.background,
-  HERO_IMAGES.girl,
-  HERO_IMAGES.logo,
-];
-
-function IgnitiaPreloaderText({
-  onAnimationComplete,
-}: {
-  onAnimationComplete: () => void;
-}) {
-  return (
-    <div className="w-full h-full flex items-center justify-center">
-      <div className="relative w-full max-w-[1146px] aspect-[1146/303] rotate-[-1.5deg]">
-        <motion.div
-          className="absolute inset-0 z-20"
-          initial={{ clipPath: "inset(100% 0 0 0)" }}
-          animate={{ clipPath: "inset(0% 0 0 0)" }}
-          transition={{ duration: 1.1, ease: [0.42, 0, 0.2, 1] }}
-          onAnimationComplete={onAnimationComplete}
-        >
-          <img
-            src={LOADER_IMAGES.filledSvg}
-            alt="Ignitia Filled"
-            className="w-full h-full object-contain"
-          />
-        </motion.div>
-
-        <div className="absolute inset-0 pointer-events-none">
-          <img
-            src={LOADER_IMAGES.outlineSvg}
-            alt="Ignitia Outline"
-            className="w-full h-full object-contain"
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
   const { setActiveCategory } = useEventCategory();
-  const { hasSeenPreloader, markPreloaderSeen } = useRegistrationState();
   const navigate = useRouter().push;
-
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const [showPreloader, setShowPreloader] = useState(() => !hasSeenPreloader && (typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches));
-  useScrollLock(showPreloader);
-  const [loadProgress, setLoadProgress] = useState(0);
-  const [imagesLoaded, setImagesLoaded] = useState(false);
-  const [textAnimDone, setTextAnimDone] = useState(false);
 
   const [activeDayIdx, setActiveDayIdx] = useState(0);
   const [spotlightTab, setSpotlightTab] = useState<"Flagship Events" | "Pro Shows">(
     "Flagship Events"
   );
-
-  useEffect(() => {
-    if (!showPreloader) return;
-    const root = document.getElementById("root");
-    if (root) root.inert = true;
-    return () => { if (root) root.inert = false; };
-  }, [showPreloader]);
-
-  // Preload hero layers
-  useEffect(() => {
-    if (!showPreloader) return;
-    let loaded = 0;
-    let disposed = false;
-    const total = IMAGES_TO_PRELOAD.length;
-
-    const preload = (src: string) =>
-      new Promise<void>((resolve) => {
-        const img = new window.Image();
-        img.src = src;
-        const done = () => {
-          if (disposed) return resolve();
-          loaded++;
-          setLoadProgress((current) => Math.max(current, Math.round((loaded / total) * 100)));
-          resolve();
-        };
-        img.onload = done;
-        img.onerror = done;
-      });
-
-    Promise.all(IMAGES_TO_PRELOAD.map(preload)).then(() => {
-      if (!disposed) setImagesLoaded(true);
-    });
-
-    // Safety fallback timer so preloader is never stuck on slow networks
-    const fallback = setTimeout(() => {
-      setLoadProgress(100);
-      setImagesLoaded(true);
-    }, 2200);
-
-    return () => { disposed = true; clearTimeout(fallback); };
-  }, [showPreloader]);
-
-  const canEnter = imagesLoaded && textAnimDone;
-
-  const handleEnterCarnival = useCallback(
-    (force = false) => {
-      if (!canEnter && !force) return;
-      markPreloaderSeen();
-      setShowPreloader(false);
-    },
-    [canEnter, markPreloaderSeen]
-  );
-
-  const preloaderRef = useRef<HTMLDivElement>(null);
-  useScrollLock(showPreloader);
-
-  useEffect(() => {
-    if (!showPreloader) return;
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const root = document.getElementById("root");
-    const wasInert = root?.inert ?? false;
-    if (root) root.inert = true;
-
-    const getFocusable = () =>
-      [
-        ...(preloaderRef.current?.querySelectorAll<HTMLElement>(
-          'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]'
-        ) ?? []),
-      ].filter((el) => el.getClientRects().length > 0);
-
-    const focusFrame = requestAnimationFrame(() =>
-      (getFocusable()[0] ?? preloaderRef.current)?.focus({ preventScroll: true })
-    );
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") {
-        handleEnterCarnival();
-      } else if (e.key === "Escape") {
-        handleEnterCarnival(true);
-      } else if (e.key === "Tab") {
-        const elements = getFocusable();
-        const first = elements[0];
-        const last = elements[elements.length - 1];
-        if (!first || !last) {
-          e.preventDefault();
-          preloaderRef.current?.focus();
-        } else if (e.shiftKey && (document.activeElement === first || document.activeElement === preloaderRef.current)) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      cancelAnimationFrame(focusFrame);
-      window.removeEventListener("keydown", onKey);
-      if (root) root.inert = wasInert;
-      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
-    };
-  }, [showPreloader, handleEnterCarnival]);
-
-  useEffect(() => {
-    if (!showPreloader || !canEnter) return;
-    const timer = setTimeout(() => handleEnterCarnival(), 2200);
-    return () => clearTimeout(timer);
-  }, [showPreloader, canEnter, handleEnterCarnival]);
 
   const spotlightItems =
     spotlightTab === "Flagship Events" ? FLAGSHIP_EVENTS.slice(0, 4) : PRO_SHOWS.slice(0, 4);
@@ -216,99 +49,9 @@ export default function HomePage() {
   return (
     <div className="relative w-full overflow-x-hidden bg-[#05020a]">
       {/* =====================================================
-          PRELOADER OVERLAY (Original ignitia.in Experience)
-          ===================================================== */}
-      {mounted && createPortal(<AnimatePresence>
-        {showPreloader && (
-          <motion.div
-            ref={preloaderRef}
-            tabIndex={-1}
-            key="preloader"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.38, ease: "easeOut" }}
-            onClick={() => handleEnterCarnival()}
-            role="dialog" aria-label="Welcome to IGNITIA" aria-modal="true" data-lenis-prevent className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white cursor-pointer select-none overflow-hidden"
-          >
-            <img
-              src={LOADER_IMAGES.background}
-              alt="Loading background"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <PreloaderSparks />
-
-            {/* Skip Intro Quick Pill */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleEnterCarnival(true);
-              }}
-              className="absolute top-6 right-6 z-30 px-4 py-1.5 rounded-full border border-black/30 bg-white/60 backdrop-blur-sm text-black text-xs font-inria font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-colors cursor-pointer"
-            >
-              Skip Intro →
-            </button>
-
-            <div className="relative z-20 w-[84vw] max-w-[640px] flex flex-col items-center">
-              <div className="w-full aspect-[1146/303]">
-                <IgnitiaPreloaderText
-                  onAnimationComplete={() => setTextAnimDone(true)}
-                />
-              </div>
-
-              <div className="text-black mt-6 text-center font-berlins relative min-h-20 flex flex-col items-center justify-center w-full">
-                {!canEnter ? (
-                  <div className="flex flex-col items-center gap-3 w-full max-w-xs">
-                    <span className="animate-pulse text-sm sm:text-lg tracking-[0.2em] font-bold">
-                      LOADING... {loadProgress}%
-                    </span>
-                    <div className="w-full h-1.5 bg-black/15 rounded-full overflow-hidden">
-                      <motion.div
-                        className="h-full rounded-full"
-                        style={{
-                          background:
-                            "linear-gradient(90deg, #e7581f, #fb229e, #9906be)",
-                        }}
-                        initial={{ width: "0%" }}
-                        animate={{ width: `${Math.max(loadProgress, 15)}%` }}
-                      />
-                    </div>
-                  </div>
-                ) : (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="flex flex-col items-center gap-6"
-                  >
-                    <span className="text-base sm:text-xl md:text-2xl font-bold tracking-wider uppercase text-black drop-shadow-sm">
-                      WELCOME TO THE CARNIVAL OF COLORS
-                    </span>
-
-                    <motion.button
-                      type="button"
-                      whileHover={{ scale: 1.06, backgroundColor: "#000", color: "#fff" }}
-                      whileTap={{ scale: 0.96 }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleEnterCarnival(true);
-                      }}
-                      className="border-2 border-black px-10 py-2.5 text-base sm:text-lg font-bold uppercase tracking-[0.2em] text-black bg-white/75 backdrop-blur-sm shadow-lg transition-colors cursor-pointer"
-                    >
-                      Enter
-                    </motion.button>
-                  </motion.div>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>, document.body)}
-
-      {/* =====================================================
           MULTI-LAYER PARALLAX HERO SECTION
           ===================================================== */}
-      <ParallaxHero active={!showPreloader} />
+      <ParallaxHero active={true} />
 
       {/* =====================================================
           INFINITE CHROMATIC CARNIVAL MARQUEE
