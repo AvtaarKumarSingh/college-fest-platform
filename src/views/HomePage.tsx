@@ -16,7 +16,6 @@ import {
   HelpCircle,
 } from "lucide-react";
 import {
-  BROCHURE_URL,
 } from "../data/siteConfig";
 import { FLAGSHIP_EVENTS, PRO_SHOWS } from "../data/eventsData";
 import { SPONSORS_LIST } from "../data/festContent";
@@ -152,14 +151,6 @@ export default function HomePage() {
                   <MainButton href="/about" className="h-[48px] px-6 text-base">
                       Our Story &amp; Patrons <ArrowRight className="w-4 h-4" />
                     </MainButton>
-                  <a
-                    href={BROCHURE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-2.5 rounded-full border border-white/25 hover:border-white text-sm font-inria font-bold uppercase tracking-wider text-white/90 hover:text-white transition-colors"
-                  >
-                    Download Brochure ↗
-                  </a>
                 </div>
               </div>
             </Reveal>

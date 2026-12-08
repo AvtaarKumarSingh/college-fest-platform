@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ExternalLink, Handshake, Check } from "lucide-react";
 import { SPONSORS_LIST, PAST_SPONSORS } from "../data/festContent";
-import { SPECIAL_IMAGES, BROCHURE_URL } from "../data/siteConfig";
+import { SPECIAL_IMAGES } from "../data/siteConfig";
 import {
   SectionHeading,
   Reveal,
@@ -69,15 +69,6 @@ export default function SponsorsPage() {
               <Handshake className="w-4 h-4 text-[#fffabe]" />
               <span>Partner With Us</span>
             </button>
-
-            <a
-              href={BROCHURE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/25 hover:border-white font-inria font-semibold text-sm text-white/90 hover:text-white transition-colors"
-            >
-              <span>Sponsorship Brochure ↗</span>
-            </a>
           </div>
         </div>
 
