@@ -1,3 +1,8 @@
+/**
+ * Ignitia 2027 — PSIT Kanpur Fest Platform
+ * Author: Pranjal Yadav (github.com/pranjal2410719) · Team Braynix (braynix.in)
+ */
+
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { createServiceClient } from '@/lib/supabase/server';

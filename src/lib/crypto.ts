@@ -1,3 +1,8 @@
+/**
+ * Ignitia 2027 — PSIT Kanpur Fest Platform
+ * Author: Pranjal Yadav (github.com/pranjal2410719) · Team Braynix (braynix.in)
+ */
+
 // Cloudflare Workers & Node.js compatible Web Crypto utilities
 
 function hexToBytes(hex: string): Uint8Array {
