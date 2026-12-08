@@ -1,0 +1,12 @@
+node_modules/
+dist/
+artifacts/
+test-results/
+playwright-report/
+*.log
+.next/
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
