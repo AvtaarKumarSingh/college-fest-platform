@@ -12,6 +12,12 @@ A full-stack Next.js (App Router) + Supabase + Razorpay + Cloudflare Workers pla
 - **Staff Portal (`/admin` & `/scanner`):** [https://ignitia.yapranjal31.workers.dev/staff/login](https://ignitia.yapranjal31.workers.dev/staff/login)
 - **Repository:** [https://github.com/pranjal2410719/college-fest-platform](https://github.com/pranjal2410719/college-fest-platform)
 
+### Preview
+
+| Hero & Carnival Theme | Flagship Events |
+| :---: | :---: |
+| ![Ignitia 2027 Hero](public/images/hero-scene.webp) | ![Flagship Events](public/images/events/euphony-pro-night.jpg) |
+
 ---
 
 ## Architecture & Tech Stack
