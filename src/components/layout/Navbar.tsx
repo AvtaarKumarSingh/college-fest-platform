@@ -48,8 +48,9 @@ export function Navbar() {
     <>
       <header className={`site-nav ${scrolled ? "site-nav--scrolled" : ""}`}>
         <div className="nav-inner">
-          <Link href="/" className="nav-brand" aria-label="Ignitia home">
-            <img src="/images/ignitia.png" alt="Ignitia" className="h-9 w-auto object-contain" />
+          <Link href="/" className="nav-brand flex items-center gap-3" aria-label="Ignitia home">
+            <img src="/images/splash-icon.png" alt="Ignitia" className="h-14 sm:h-16 w-auto object-contain" />
+            <span className="font-berry text-2xl sm:text-3xl tracking-wide text-white">Ignitia</span>
           </Link>
 
           <nav className="desktop-nav" aria-label="Main navigation">

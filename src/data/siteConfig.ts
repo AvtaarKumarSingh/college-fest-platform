@@ -204,16 +204,16 @@ export const CORE_ORGANIZING_TEAM: ContactPerson[] = [
     name: "Avtaar Kumar Singh",
     role: "(Core Team - 2k26 Ignitia)",
     committee: "Events, Operations & Stage Management",
-    phone: "+91-78550 34580",
-    email: "events@ignitia.in",
+    phone: "+91 7091995168",
+    email: "2k24.cs1g.2412849@gmail.com",
   },
   {
     id: "aviral",
-    name: "Aviral Bajpei",
+    name: "Aviral Bajpai",
     role: "(Core Team - 2k26 Ignitia)",
     committee: "Sponsorship, PR & Participant Relations",
-    phone: "+91-72052 73401",
-    email: "sponsors@ignitia.in",
+    phone: "+91 6263114179",
+    email: "2k24.cs1g.2413729@gmail.com",
   },
 ];
 

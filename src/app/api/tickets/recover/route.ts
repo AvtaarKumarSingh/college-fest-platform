@@ -99,21 +99,33 @@ export async function POST(req: NextRequest) {
       qrToken: newQrToken,
     });
 
-    const mailRes = await sendTicketEmail({
-      to: participant.email,
-      participantName: participant.fullName,
-      eventTitle: eventInfo?.title ?? 'Fest Event',
-      ticketNumber: ticket.ticket_number,
-      registrationCode: reg.registration_code,
-      pdfBytes,
-    });
+    let emailSent = false;
+    try {
+      const mailRes = await sendTicketEmail({
+        to: participant.email,
+        participantName: participant.fullName,
+        eventTitle: eventInfo?.title ?? 'Fest Event',
+        ticketNumber: ticket.ticket_number,
+        registrationCode: reg.registration_code,
+        pdfBytes,
+      });
+      emailSent = mailRes.sent;
+    } catch (mailErr) {
+      console.error('[POST /api/tickets/recover] email error:', mailErr);
+    }
+
+    const pdfBase64 = Buffer.from(pdfBytes).toString('base64');
+    const filename = `ticket-${ticket.ticket_number}.pdf`;
 
     return NextResponse.json({
       recovered: true,
-      emailSent: mailRes.sent,
-      message: mailRes.sent
-        ? 'Your regenerated PDF ticket has been emailed to you.'
-        : 'Ticket regenerated, but email delivery is not configured in this environment.',
+      emailSent,
+      ticketNumber: ticket.ticket_number,
+      filename,
+      pdfBase64,
+      message: emailSent
+        ? 'Your PDF ticket is ready to download and has also been emailed to you.'
+        : 'Your PDF ticket has been regenerated and is ready to download.',
     });
   } catch (err) {
     console.error('[POST /api/tickets/recover]', err);

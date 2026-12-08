@@ -152,6 +152,20 @@ export function RegistrationForm({
               return;
             }
 
+            if (verifyData.pdfBase64 && verifyData.ticketNumber) {
+              try {
+                sessionStorage.setItem(
+                  `ticket_pdf_${verifyData.ticketNumber}`,
+                  JSON.stringify({
+                    pdfBase64: verifyData.pdfBase64,
+                    filename: verifyData.filename || `ticket-${verifyData.ticketNumber}.pdf`,
+                  })
+                );
+              } catch {
+                // Ignore storage quota errors
+              }
+            }
+
             window.location.assign(
               `/registration/confirmation?registrationId=${data.registrationId}&code=${encodeURIComponent(
                 data.registrationCode

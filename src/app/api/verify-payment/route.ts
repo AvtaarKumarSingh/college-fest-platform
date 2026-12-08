@@ -91,6 +91,8 @@ export async function POST(req: NextRequest) {
         payment_id: razorpay_payment_id,
         ticketNumber: ticket.ticketNumber,
         emailSent: ticket.emailSent,
+        pdfBase64: ticket.pdfBase64,
+        filename: `ticket-${ticket.ticketNumber}.pdf`,
       });
     }
 

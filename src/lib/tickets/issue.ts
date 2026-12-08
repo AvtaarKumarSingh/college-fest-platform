@@ -15,6 +15,7 @@ interface DecryptedParticipant {
 export async function issueAndEmailTicket(registrationId: string): Promise<{
   ticketNumber: string;
   emailSent: boolean;
+  pdfBase64?: string;
 }> {
   const supabase = createServiceClient();
 
@@ -117,5 +118,9 @@ export async function issueAndEmailTicket(registrationId: string): Promise<{
     console.error('[issueAndEmailTicket] Email delivery failed:', err);
   }
 
-  return { ticketNumber, emailSent };
+  return {
+    ticketNumber,
+    emailSent,
+    pdfBase64: Buffer.from(pdfBytes).toString('base64'),
+  };
 }

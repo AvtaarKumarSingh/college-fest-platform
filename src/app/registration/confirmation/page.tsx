@@ -3,7 +3,20 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { CheckCircle2, Clock, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, Download, XCircle } from 'lucide-react';
+
+function downloadPdfFromBase64(base64: string, filename: string) {
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
 
 function ConfirmationContent() {
   const params = useSearchParams();
@@ -16,6 +29,25 @@ function ConfirmationContent() {
   );
   const [ticketNumber, setTicketNumber] = useState<string | null>(ticket);
   const [regCode, setRegCode] = useState<string | null>(code);
+  const [pdfData, setPdfData] = useState<{ pdfBase64: string; filename: string } | null>(null);
+
+  useEffect(() => {
+    if (!ticketNumber) return;
+    try {
+      const raw = sessionStorage.getItem(`ticket_pdf_${ticketNumber}`);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.pdfBase64) {
+          setPdfData({
+            pdfBase64: parsed.pdfBase64,
+            filename: parsed.filename || `ticket-${ticketNumber}.pdf`,
+          });
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [ticketNumber]);
 
   useEffect(() => {
     if (!registrationId || ticket) return;
@@ -35,24 +67,26 @@ function ConfirmationContent() {
   }, [registrationId, ticket]);
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-16 text-center">
-      <div className="rounded-2xl border border-zinc-200 bg-white p-8">
+    <div className="min-h-screen pt-28 pb-16 px-4 text-center">
+      <div className="mx-auto max-w-xl rounded-2xl border border-white/15 bg-[#0d0914]/90 p-8 text-white shadow-2xl backdrop-blur-xl">
         {status === 'confirmed' && (
           <>
-            <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-            <h1 className="mt-4 text-2xl font-bold text-zinc-950">Registration Confirmed</h1>
-            <p className="mt-2 text-sm text-zinc-600">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
+            <h1 className="mt-4 font-calistoga text-3xl tracking-wide text-white">Registration Confirmed</h1>
+            <p className="mt-2 text-sm text-white/70">
               Your digital PDF ticket has been generated and sent to your registered email address.
             </p>
-            <div className="mt-6 rounded-xl bg-zinc-50 p-4 text-left text-sm">
+            <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4 text-left text-sm">
               {regCode && (
                 <p>
-                  <span className="font-semibold text-zinc-700">Registration ID:</span> {regCode}
+                  <span className="font-semibold text-white/70">Registration ID:</span>{' '}
+                  <span className="text-white">{regCode}</span>
                 </p>
               )}
               {ticketNumber && (
                 <p className="mt-1">
-                  <span className="font-semibold text-zinc-700">Ticket Number:</span> {ticketNumber}
+                  <span className="font-semibold text-white/70">Ticket Number:</span>{' '}
+                  <span className="text-white">{ticketNumber}</span>
                 </p>
               )}
             </div>
@@ -61,9 +95,9 @@ function ConfirmationContent() {
 
         {status === 'loading' && (
           <>
-            <Clock className="mx-auto h-12 w-12 animate-pulse text-[#e85926]" />
-            <h1 className="mt-4 text-2xl font-bold text-zinc-950">Verifying Payment...</h1>
-            <p className="mt-2 text-sm text-zinc-600">
+            <Clock className="mx-auto h-12 w-12 animate-pulse text-[#fb229e]" />
+            <h1 className="mt-4 font-calistoga text-3xl tracking-wide text-white">Verifying Payment...</h1>
+            <p className="mt-2 text-sm text-white/70">
               Please wait while we confirm your transaction with the payment gateway.
             </p>
           </>
@@ -71,9 +105,9 @@ function ConfirmationContent() {
 
         {status === 'pending_payment' && (
           <>
-            <Clock className="mx-auto h-12 w-12 text-amber-500" />
-            <h1 className="mt-4 text-2xl font-bold text-zinc-950">Payment Pending</h1>
-            <p className="mt-2 text-sm text-zinc-600">
+            <Clock className="mx-auto h-12 w-12 text-[#e7581f]" />
+            <h1 className="mt-4 font-calistoga text-3xl tracking-wide text-white">Payment Pending</h1>
+            <p className="mt-2 text-sm text-white/70">
               Your registration ({regCode}) is awaiting payment confirmation. Once verified, your ticket will be emailed automatically.
             </p>
           </>
@@ -81,24 +115,34 @@ function ConfirmationContent() {
 
         {status === 'failed' && (
           <>
-            <XCircle className="mx-auto h-12 w-12 text-red-600" />
-            <h1 className="mt-4 text-2xl font-bold text-zinc-950">Payment Failed</h1>
-            <p className="mt-2 text-sm text-zinc-600">
+            <XCircle className="mx-auto h-12 w-12 text-red-400" />
+            <h1 className="mt-4 font-calistoga text-3xl tracking-wide text-white">Payment Failed</h1>
+            <p className="mt-2 text-sm text-white/70">
               Your payment could not be completed. Please try registering again.
             </p>
           </>
         )}
 
-        <div className="mt-8 flex justify-center gap-4">
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          {status === 'confirmed' && pdfData && (
+            <button
+              type="button"
+              onClick={() => downloadPdfFromBase64(pdfData.pdfBase64, pdfData.filename)}
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-emerald-400"
+            >
+              <Download className="h-4 w-4" />
+              Download PDF Ticket
+            </button>
+          )}
           <Link
             href="/events"
-            className="rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
+            className="rounded-xl bg-gradient-to-r from-[#fb229e] to-[#e7581f] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:opacity-90"
           >
             Browse Events
           </Link>
           <Link
             href="/tickets/recover"
-            className="rounded-xl border border-zinc-200 px-5 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"
+            className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
           >
             Recover Ticket
           </Link>
@@ -110,7 +154,7 @@ function ConfirmationContent() {
 
 export default function ConfirmationPage() {
   return (
-    <Suspense fallback={<div className="py-20 text-center text-sm text-zinc-500">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen pt-28 pb-16 text-center text-sm text-white/60">Loading...</div>}>
       <ConfirmationContent />
     </Suspense>
   );

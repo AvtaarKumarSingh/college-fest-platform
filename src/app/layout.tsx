@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { AppShell } from '@/components/layout/AppShell';
 
@@ -23,6 +24,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
         <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P5SPDFJ6"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
+        </Script>
       </head>
       <body className="bg-black text-white antialiased selection:bg-[#fb229e]/40 selection:text-white">
         <AppShell>{children}</AppShell>

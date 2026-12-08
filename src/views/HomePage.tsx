@@ -1,11 +1,11 @@
 "use client";
+import TimelineBlock01 from "@/components/ui/timeline-01";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import AmbientMarquee from "../components/ui/AmbientMarquee";
 import {
-  Calendar,
   MapPin,
   ArrowRight,
   Trophy,
@@ -19,7 +19,7 @@ import {
   BROCHURE_URL,
 } from "../data/siteConfig";
 import { FLAGSHIP_EVENTS, PRO_SHOWS } from "../data/eventsData";
-import { FEST_TIMELINE, SPONSORS_LIST } from "../data/festContent";
+import { SPONSORS_LIST } from "../data/festContent";
 import {
   useEventCategory,
 } from "../contexts/AppContexts";
@@ -38,7 +38,6 @@ export default function HomePage() {
   const { setActiveCategory } = useEventCategory();
   const navigate = useRouter().push;
 
-  const [activeDayIdx, setActiveDayIdx] = useState(0);
   const [spotlightTab, setSpotlightTab] = useState<"Flagship Events" | "Pro Shows">(
     "Flagship Events"
   );
@@ -78,7 +77,7 @@ export default function HomePage() {
             {[
               {
                 icon: Users,
-                target: 35000,
+                target: 15000,
                 suffix: "+",
                 label: "Festival Footfall",
                 accent: "text-[#fffabe]",
@@ -92,7 +91,7 @@ export default function HomePage() {
               },
               {
                 icon: Trophy,
-                target: 10,
+                target: 1,
                 prefix: "₹",
                 suffix: "L+",
                 label: "Prizes & Goodies",
@@ -100,9 +99,9 @@ export default function HomePage() {
               },
               {
                 icon: Globe,
-                target: 120,
+                target: 50,
                 suffix: "+",
-                label: "Colleges Nationwide",
+                label: "Sponsors & Partners",
                 accent: "text-[#4ADE80]",
               },
             ].map((stat, idx) => {
@@ -285,69 +284,7 @@ export default function HomePage() {
         </section>
 
         {/* 4. INTERACTIVE 3-DAY CARNIVAL SCHEDULE */}
-        <section className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
-          <SectionHeading title="3-Day Carnival Lineup" containerClassName="mb-12" />
-
-          <div className="flex flex-wrap justify-center gap-3 md:gap-5 mb-10">
-            {FEST_TIMELINE.map((d, idx) => {
-              const active = activeDayIdx === idx;
-              return (
-                <button
-                  key={d.day}
-                  type="button"
-                  onClick={() => setActiveDayIdx(idx)}
-                  className={`relative px-6 py-3.5 rounded-2xl border transition-all cursor-pointer text-left min-w-[160px] ${
-                    active
-                      ? "border-white bg-white/15 shadow-[0_0_28px_rgba(251,34,158,0.3)]"
-                      : "border-white/15 bg-black/40 hover:border-white/40"
-                  }`}
-                >
-                  <div className="text-xs font-inria uppercase tracking-widest text-[#fffabe]">
-                    {d.date}
-                  </div>
-                  <div className="text-xl font-berry text-white mt-0.5">
-                    {d.day} — {d.theme}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeDayIdx}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.35 }}
-              className="form-container p-6 md:p-10 space-y-4"
-            >
-              {FEST_TIMELINE[activeDayIdx]!.slots.map((slot, sIdx) => (
-                <motion.div
-                  key={slot.title}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: sIdx * 0.06 }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
-                >
-                  <div className="flex min-w-0 flex-col items-start sm:flex-row sm:items-center gap-3">
-                    <span className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#e7581f]/30 to-[#fb229e]/30 border border-white/20 font-berry text-sm text-[#fffabe] whitespace-nowrap">
-                      <Calendar className="w-3.5 h-3.5 inline mr-1.5 -mt-0.5" />
-                      {slot.time}
-                    </span>
-                    <h4 className="font-inria font-bold text-base md:text-lg text-white">
-                      {slot.title}
-                    </h4>
-                  </div>
-                  <span className="text-xs md:text-sm font-inria text-white/70 flex items-center gap-1.5 sm:justify-end">
-                    <MapPin className="w-4 h-4 text-[#fb229e]" />
-                    {slot.venue}
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </section>
+        <TimelineBlock01 />
 
         {/* 5. NITRIMUN & OFFICIAL MERCH DUAL SPOTLIGHT */}
         <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20">

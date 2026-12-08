@@ -115,6 +115,12 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/tickets/recover"
+              className="hover:text-[#fb229e] text-[#fffabe] transition-colors uppercase tracking-wider text-xs md:text-sm font-semibold"
+            >
+              Recover Ticket
+            </Link>
           </div>
 
           {/* Location Pill */}
@@ -140,6 +146,12 @@ export function Footer() {
                   {link.label}
                 </Link>
               ))}
+              <Link
+                href="/staff/login"
+                className="text-white/35 hover:text-white/80 transition-colors"
+              >
+                Staff Login
+              </Link>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5 text-white/85">

@@ -132,7 +132,7 @@ function InteractiveContactForm() {
                 Contingent &amp; Hostel Accommodation
               </option>
               <option value="Event Rules & Slots">Event Rules &amp; Stage Slots</option>
-              <option value="NITRIMUN Delegation">NITRIMUN Delegation</option>
+              <option value="EACE 2027 Conference">EACE 2027 Conference</option>
               <option value="Sponsorship & Media">Sponsorship &amp; Media Partnership</option>
             </select>
           </div>
