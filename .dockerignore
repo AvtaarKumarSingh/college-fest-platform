@@ -1,8 +1,9 @@
 node_modules
 .next
+.open-next
 .git
 .env
-.env.local
-dist
+.env.*
 test-results
 playwright-report
+*.log
