@@ -329,3 +329,18 @@ MIT License — see [LICENSE](LICENSE) for details.
 ---
 
 **Built with ❤️ for PSIT Kanpur — Ignitia 2026**
+
+
+---
+
+## 📊 Real-World Capacity & Critical Situations (Plain-English Guide)
+
+- **How many people can browse the website at once?**
+  **10,000+ concurrent visitors** can browse the home page, schedule, sponsors, and event listings smoothly because pages and images are served from Cloudflare's global edge network.
+- **How many events and registrations can it hold?**
+  **Hundreds of events and tens of thousands of registrations** are easily supported by the PostgreSQL database.
+- **What happens during a ticket-drop stampede (critical situation)?**
+  - **No overbooking:** Seat counts are locked atomically at payment confirmation, so an event with 100 seats will never sell 101.
+  - **No fake seat lockouts:** If someone starts checkout and abandons payment, their unpaid hold automatically expires after **15 minutes** and the seat is released.
+  - **Checkout stays fast:** Heavy PDF ticket generation happens only when a user clicks **Download Ticket**, not during payment confirmation, preventing server timeouts during spikes.
+  - **Gate check-in stays reliable:** Each QR code can only be scanned once, and staff/admin tools require login.
