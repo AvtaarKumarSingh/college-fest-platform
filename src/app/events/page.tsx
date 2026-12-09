@@ -2,7 +2,7 @@ import { createServiceClient } from '@/lib/supabase/server';
 import { ensureDummyEventsSeeded } from '@/lib/events/dummyEvents';
 import { EventsShowcase, type ShowcaseEvent } from '@/components/events/EventsShowcase';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function EventsPage() {
   let events: ShowcaseEvent[] = [];

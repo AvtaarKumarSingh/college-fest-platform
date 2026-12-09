@@ -6,8 +6,33 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function POST(req: NextRequest) {
   try {
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { error: 'Invalid JSON body' },
+        { status: 400 }
+      );
+    }
+
+    const rawId =
+      typeof body === 'object' && body !== null && 'registrationId' in body
+        ? (body as { registrationId: unknown }).registrationId
+        : undefined;
+    const registrationId = typeof rawId === 'string' ? rawId.trim() : '';
+
+    if (!registrationId || !UUID_RE.test(registrationId)) {
+      return NextResponse.json(
+        { error: 'Valid registrationId (UUID) is required' },
+        { status: 400 }
+      );
+    }
+
     const keyId = process.env.RAZORPAY_KEY_ID?.trim();
     const keySecret = process.env.RAZORPAY_KEY_SECRET?.trim();
 
@@ -15,16 +40,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: 'Razorpay credentials are not configured' },
         { status: 401 }
-      );
-    }
-
-    const body = await req.json();
-    const registrationId = typeof body?.registrationId === 'string' ? body.registrationId.trim() : '';
-
-    if (!registrationId) {
-      return NextResponse.json(
-        { error: 'registrationId is required' },
-        { status: 400 }
       );
     }
 
