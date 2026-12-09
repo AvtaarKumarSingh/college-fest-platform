@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import AmbientMarquee from "../components/ui/AmbientMarquee";
 import {
-  MapPin,
   ArrowRight,
   Trophy,
   Users,
@@ -32,6 +31,7 @@ import {
 } from "../components/ui/Primitives";
 import ParallaxHero from "../components/ui/ParallaxHero";
 import Lines from "../components/svg/Lines";
+import { CurvedLensCarousel } from "../components/ui/3d-curved-carousel";
 
 export default function HomePage() {
   const { setActiveCategory } = useEventCategory();
@@ -207,65 +207,24 @@ export default function HomePage() {
             })}
           </div>
 
-          <motion.div
-            key={spotlightTab}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {spotlightItems.map((ev) => (
-              <TiltCard key={ev.id} className="group h-full">
-                <div
-                  onClick={() => {
-                    setActiveCategory(ev.category);
-                    navigate("/events");
-                  }}
-                  className="gradient-border h-full rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-[0_0_35px_rgba(251,34,158,0.28)] transition-shadow"
-                >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden">
-                    <img decoding="async" loading="lazy"
-                      src={ev.posterurl}
-                      alt={ev.name}
-                      className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-inria font-bold uppercase tracking-wider bg-black/65 backdrop-blur-md border border-white/20 text-[#fffabe]">
-                      {ev.day}
-                    </span>
-                    {ev.prizePool && (
-                      <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-inria font-bold bg-[#fb229e]/85 text-white">
-                        {ev.prizePool}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-inria uppercase tracking-widest text-[#fb229e] mb-1">
-                        {ev.club}
-                      </p>
-                      <h3 className="text-lg font-calistoga text-white leading-snug line-clamp-1">
-                        {ev.name}
-                      </h3>
-                      <p className="text-sm font-inria text-white/75 line-clamp-2 mt-1.5">
-                        {ev.description}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs font-inria text-white/70">
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#e7581f]" />
-                        {ev.venue}
-                      </span>
-                      <span className="text-[#fffabe] font-bold group-hover:translate-x-1 transition-transform">
-                        View →
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
-          </motion.div>
+          <CurvedLensCarousel
+            background="#08060d"
+            ink="#f3ede4"
+            items={spotlightItems.map((ev) => ({
+              id: ev.id,
+              title: ev.name,
+              subtitle: ev.club,
+              description: ev.description,
+              venue: ev.venue,
+              day: ev.day,
+              prizePool: ev.prizePool,
+              image: ev.posterurl,
+              onClick: () => {
+                setActiveCategory(ev.category);
+                navigate("/events");
+              },
+            }))}
+          />
 
           <div className="flex justify-center mt-12">
             <PaintButton href="/events" className="h-[60px] w-[265px]">

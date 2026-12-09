@@ -60,6 +60,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Events", href: "/events" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Team", href: "/team" },
   { label: "Merch", href: "/merch" },
   { label: "Sponsors", href: "/sponsors" },
@@ -79,6 +80,7 @@ export const FOOTER_LINKS = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Events", href: "/events" },
+  { label: "Gallery", href: "/gallery" },
     { label: "Merch", href: "/merch" },
     { label: "Sponsors", href: "/sponsors" },
     { label: "Register", href: "/register" },
@@ -165,6 +167,8 @@ export interface ContactPerson {
   phone: string;
   email?: string;
   image?: string;
+  bio?: string;
+  highlights?: string[];
 }
 
 export const CONVENORS: ContactPerson[] = [
@@ -194,26 +198,35 @@ export const CORE_ORGANIZING_TEAM: ContactPerson[] = [
   {
     id: "pranjal",
     name: "Pranjal Yadav",
-    role: "(Core Team - 2k26 Ignitia)",
-    committee: "Lead Developer & Platform Architecture (github.com/pranjal2410719)",
+    role: "(Tech Team & Core Team - 2k26 Ignitia)",
+    committee: "Ignitia Tech Team · Lead Developer & Architecture",
     phone: "+91 9219920362",
     email: "yapranjal31@gmail.com",
+    image: "/images/pranjal.png",
+    bio: "Full-stack architect in the Ignitia Tech Team behind the web platform, QR ticketing engine, Razorpay live checkout, and Cloudflare Workers edge deployment.",
+    highlights: ["Ignitia Tech Team", "Next.js & WebGL", "github.com/pranjal2410719"],
   },
   {
     id: "avtaar",
     name: "Avtaar Kumar Singh",
-    role: "(Core Team - 2k26 Ignitia)",
-    committee: "Events, Operations & Stage Management",
+    role: "(Tech Team & Core Team - 2k26 Ignitia)",
+    committee: "Ignitia Tech Team · Platform & Event Operations",
     phone: "+91 7091995168",
     email: "2k24.cs1g.2412849@gmail.com",
+    image: "/images/avtaar.png",
+    bio: "Ignitia Tech Team engineer supporting registration systems, QR check-in workflows, venue scheduling, and on-ground technical operations at PSIT Kanpur.",
+    highlights: ["Ignitia Tech Team", "QR & Check-in Ops", "Schedule & Logistics"],
   },
   {
     id: "aviral",
     name: "Aviral Bajpai",
-    role: "(Core Team - 2k26 Ignitia)",
-    committee: "Sponsorship, PR & Participant Relations",
+    role: "(Tech Team & Core Team - 2k26 Ignitia)",
+    committee: "Ignitia Tech Team · Web Systems & Outreach",
     phone: "+91 6263114179",
     email: "2k24.cs1g.2413729@gmail.com",
+    image: "/images/aviral.png",
+    bio: "Ignitia Tech Team contributor handling platform content, sponsor & delegate portals, campus outreach, and participant onboarding.",
+    highlights: ["Ignitia Tech Team", "Web & Content", "Delegate Relations"],
   },
 ];
 

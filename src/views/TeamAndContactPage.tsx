@@ -195,22 +195,52 @@ export function TeamPage() {
         <section id="contact" className="scroll-mt-28">
           <SectionHeading title="Developer Team" containerClassName="mb-14" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {CORE_ORGANIZING_TEAM.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 0.08}>
                 <TiltCard className="h-full">
                   <div className="about-card-body-2 p-6 h-full flex flex-col justify-between gap-4 carnival-shimmer">
-                    <div>
-                      <span className="text-xs font-inria uppercase tracking-widest text-[#fb229e] font-bold">
-                        {member.committee}
-                      </span>
-                      <h3 className="text-xl font-bold font-inria text-white mt-1">
-                        {member.name}
-                      </h3>
-                      <p className="text-sm text-white/75 font-inria">{member.role}</p>
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-4">
+                        {member.image && (
+                          <div className="relative w-20 h-20 shrink-0 rounded-full overflow-hidden border-2 border-[#fb229e]/60 bg-black/40">
+                            <img
+                              src={member.image}
+                              alt={member.name}
+                              className="w-full h-full object-cover object-top"
+                            />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <span className="text-xs font-inria uppercase tracking-widest text-[#fb229e] font-bold block">
+                            {member.committee}
+                          </span>
+                          <h3 className="text-xl font-bold font-inria text-white mt-1">
+                            {member.name}
+                          </h3>
+                          <p className="text-sm text-white/75 font-inria">{member.role}</p>
+                        </div>
+                      </div>
+                      {member.bio && (
+                        <p className="text-sm text-white/75 font-inria leading-relaxed">
+                          {member.bio}
+                        </p>
+                      )}
+                      {member.highlights && member.highlights.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {member.highlights.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[11px] font-inria px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#fffabe]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10 text-sm font-inria">
+                    <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-white/10 text-sm font-inria">
                       <a
                         href={`tel:${member.phone.replace(/\s+/g, "")}`}
                         className="inline-flex items-center gap-1.5 text-white hover:text-[#fffabe]"
