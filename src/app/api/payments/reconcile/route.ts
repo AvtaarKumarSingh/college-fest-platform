@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createServiceClient } from '@/lib/supabase/server';
-import { fetchHyperswitchPaymentStatus } from '@/lib/payments/hyperswitch';
-import { issueAndEmailTicket } from '@/lib/tickets/issue';
 import { checkRateLimit } from '@/lib/rate-limit';
 
 const reconcileSchema = z.object({
@@ -56,45 +54,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ status: 'expired' });
     }
 
-    if (!payment?.provider_payment_id) {
-      return NextResponse.json({ status: reg.status });
-    }
-
-    // Server-side verification with Hyperswitch (never trust frontend redirect)
-    const remote = await fetchHyperswitchPaymentStatus(payment.provider_payment_id);
-
-    if (remote.status === 'succeeded') {
-      const now = new Date().toISOString();
-      await supabase
-        .from('payments')
-        .update({ status: 'succeeded', confirmed_at: now, updated_at: now })
-        .eq('id', payment.id);
-
-      const { data: hasSlot, error: capErr } = await supabase.rpc('increment_event_registration', {
-        p_event_id: reg.event_id,
-      });
-
-      if (capErr || !hasSlot) {
-        await supabase
-          .from('registrations')
-          .update({ status: 'capacity_exceeded', updated_at: now })
-          .eq('id', reg.id);
-        return NextResponse.json({ status: 'capacity_exceeded' });
-      }
-
-      await supabase
-        .from('registrations')
-        .update({ status: 'confirmed', updated_at: now })
-        .eq('id', reg.id);
-
-      await issueAndEmailTicket(reg.id);
-
-      return NextResponse.json({ status: 'confirmed' });
-    }
-
-    return NextResponse.json({
-      status: remote.status === 'failed' ? 'failed' : 'pending_payment',
-    });
+    return NextResponse.json({ status: reg.status });
   } catch (err) {
     console.error('[POST /api/payments/reconcile]', err);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

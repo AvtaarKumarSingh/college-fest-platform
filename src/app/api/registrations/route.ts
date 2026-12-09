@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { createServiceClient } from '@/lib/supabase/server';
 import { encryptPII, generateRandomToken, sha256Hex } from '@/lib/crypto';
 import { checkRateLimit } from '@/lib/rate-limit';
-import { createHyperswitchPayment } from '@/lib/payments/hyperswitch';
 import { issueAndEmailTicket } from '@/lib/tickets/issue';
 
 const registrationSchema = z.object({
@@ -147,28 +146,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 6. Paid event -> create Hyperswitch payment session
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-    const paymentSession = await createHyperswitchPayment({
-      amountPaise: event.fee_paise,
-      currency: event.currency,
-      registrationId: reg.id,
-      registrationCode: reg.registration_code,
-      customerEmail: data.email,
-      customerName: data.fullName,
-      returnUrl: `${appUrl}/registration/confirmation?registrationId=${reg.id}`,
-    });
-
-    await supabase.from('payments').insert({
-      registration_id: reg.id,
-      provider: 'hyperswitch',
-      provider_payment_id: paymentSession.providerPaymentId,
-      client_secret: paymentSession.clientSecret,
-      amount_paise: event.fee_paise,
-      currency: event.currency,
-      status: 'created',
-    });
-
+    // 6. Paid event -> return pending_payment registration for Razorpay checkout
     return NextResponse.json({
       registrationId: reg.id,
       registrationCode: reg.registration_code,
@@ -176,8 +154,6 @@ export async function POST(req: NextRequest) {
       isFree: false,
       amountPaise: event.fee_paise,
       currency: event.currency,
-      clientSecret: paymentSession.clientSecret,
-      providerPaymentId: paymentSession.providerPaymentId,
     });
   } catch (err) {
     console.error('[POST /api/registrations]', err);
