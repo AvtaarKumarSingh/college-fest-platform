@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, Ticket, Volume2, VolumeX } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Volume2, VolumeX } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { NAV_ITEMS } from "@/data/siteConfig";
-import { useAudio, useEventCategory, useRegistrationState } from "@/contexts/AppContexts";
+import { useAudio, useEventCategory } from "@/contexts/AppContexts";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Dialog } from "@/components/ui/Dialog";
 
@@ -29,7 +29,6 @@ export function Navbar() {
   const desktop = useMediaQuery("(min-width: 1024px)");
   const { scrollY } = useScroll();
   const { activeCategory, setActiveCategory, categories } = useEventCategory();
-  const { passRecord } = useRegistrationState();
 
   useMotionValueEvent(scrollY, "change", (value) => {
     setScrolled((current) => current === (value > 28) ? current : value > 28);
@@ -66,9 +65,6 @@ export function Navbar() {
 
           <div className="nav-actions">
             <SoundToggle />
-            <Link href={passRecord ? "/success" : "/register"} className="nav-register">
-              <Ticket size={14} /><span>{passRecord ? "My Pass" : "Register"}</span><ArrowUpRight size={13} />
-            </Link>
             <button type="button" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-haspopup="dialog" onClick={() => setMenuOpen(true)} className="nav-menu-toggle"><Menu size={22} /></button>
           </div>
         </div>
@@ -109,9 +105,6 @@ export function Navbar() {
               </div>
             ))}
           </nav>
-          <Link href={passRecord ? "/success" : "/register"} onClick={() => setMenuOpen(false)} className="mobile-menu-cta">
-            {passRecord ? "Your digital pass" : "Join the Carnival"}<ArrowUpRight size={17} />
-          </Link>
           <a className="mobile-menu-contact" href="mailto:yapranjal31@gmail.com">yapranjal31@gmail.com</a>
         </div>
       </Dialog>
