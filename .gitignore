@@ -1,14 +1,66 @@
+# Dependencies
 node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
 dist/
+build/
+.next/
+.open-next/
+out/
+
+# Testing
 artifacts/
 test-results/
 playwright-report/
+coverage/
+
+# Logs
 *.log
-.next/
-node_modules/
-dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment files
 .env
 .env.local
 .env.*.local
+.env.production.local
 
-.open-next/
+# IDE/Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AI Agent guides & documentation (not part of codebase)
+.kilo/
+.agent-desktop/
+.claude/
+.cursor/
+.copilot/
+.windsurf/
+AGENTS.md
+CLAUDE.md
+CURSOR.md
+GEMINI.md
+WINDSURF.md
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# Cache
+.cache/
+.eslintcache
+.stylelintcache
