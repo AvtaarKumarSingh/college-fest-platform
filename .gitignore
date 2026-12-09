@@ -54,6 +54,9 @@ CURSOR.md
 GEMINI.md
 WINDSURF.md
 
+# Wrangler / Cloudflare
+.wrangler/
+
 # Temporary files
 *.tmp
 *.temp
