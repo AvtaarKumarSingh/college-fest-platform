@@ -22,7 +22,7 @@ Ignitia 2026 is a full-stack event management platform built for PSIT's annual t
 |---------|-------------|
 | **Event Discovery** | Browse events, schedules, speakers, and gallery with rich media |
 | **Registration & Ticketing** | Multi-step registration with QR-coded PDF tickets |
-| **Payment Processing** | Razorpay (live) + Hyperswitch (gateway) with webhook reconciliation |
+| **Payment Processing** | Razorpay (live) with server-side signature verification and webhook/reconciliation |
 | **QR Check-in** | Scanner page for on-ground ticket validation |
 | **Admin Dashboard** | Event management, registration overview, ticket revocation |
 | **Email Notifications** | Gmail SMTP + HTTPS webhook fallback (Resend/Brevo) |
@@ -57,10 +57,10 @@ Ignitia 2026 is a full-stack event management platform built for PSIT's annual t
             ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                    External Services                             │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐             │
-│  │  Razorpay    │ │  Hyperswitch │ │  Gmail SMTP  │             │
-│  │  (Payments)  │ │  (Gateway)   │ │  (Emails)    │             │
-│  └──────────────┘ └──────────────┘ └──────────────┘             │
+│  ┌──────────────┐ ┌──────────────┐                              │
+│  │  Razorpay    │ │  Gmail SMTP  │                              │
+│  │  (Payments)  │ │  (Emails)    │                              │
+│  └──────────────┘ └──────────────┘                              │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -74,7 +74,7 @@ Ignitia 2026 is a full-stack event management platform built for PSIT's annual t
 - pnpm ≥ 9 (or npm/yarn)
 - Supabase project
 - Cloudflare account (for deployment)
-- Razorpay/Hyperswitch accounts (for payments)
+- Razorpay account (for payments)
 
 ### Installation
 
@@ -109,9 +109,9 @@ Visit `http://localhost:3000`
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key (server-only) | `eyJ...` |
 | `PII_ENCRYPTION_KEY` | 32-byte hex for AES-256-GCM | `openssl rand -hex 32` |
 | `QR_HMAC_SECRET` | 64-char secret for QR signing | `openssl rand -hex 32` |
-| `HYPERSWITCH_API_KEY` | Hyperswitch API key | `hs_...` |
-| `HYPERSWITCH_PUBLISHABLE_KEY` | Hyperswitch publishable key | `hs_pub_...` |
-| `HYPERSWITCH_WEBHOOK_SECRET` | Webhook signature secret | `whsec_...` |
+| `RAZORPAY_KEY_ID` | Razorpay key ID | `rzp_live_...` |
+| `RAZORPAY_KEY_SECRET` | Razorpay key secret | `...` |
+| `RAZORPAY_WEBHOOK_SECRET` | Razorpay webhook signature secret | `whsec_...` |
 | `SMTP_HOST` | Gmail SMTP host | `smtp.gmail.com` |
 | `SMTP_PORT` | SMTP port (465 SSL / 587 TLS) | `465` |
 | `SMTP_USER` | Gmail address | `fest@example.com` |
@@ -124,7 +124,6 @@ Visit `http://localhost:3000`
 |----------|-------------|
 | `EMAIL_HTTPS_WEBHOOK_URL` | HTTPS fallback (Resend/Brevo/Apps Script) |
 | `EMAIL_HTTPS_API_KEY` | API key for HTTPS email provider |
-| `HYPERSWITCH_BASE_URL` | `https://sandbox.hyperswitch.io` or production |
 
 ---
 
@@ -239,13 +238,53 @@ ignitia-2026/
 
 ---
 
+## ⚡ Capabilities & Scalability
+
+- **Edge-First Compute**: Deployed on Cloudflare Workers via OpenNext (`@opennextjs/cloudflare`), distributing SSR and API routes across Cloudflare's global edge network with automatic horizontal scaling.
+- **Incremental Static Regeneration (ISR)**: Event listing pages (`src/app/events/page.tsx`) use `revalidate = 60` to serve cached responses while refreshing data in the background.
+- **Stateless Ticket Verification**: QR codes carry HMAC-SHA256 signed payloads, enabling fast server-side validation at check-in without heavy database joins.
+- **End-to-End Event Lifecycle**: Covers event discovery, multi-step registration, Razorpay checkout & payment reconciliation (`/api/verify-payment`, `/api/payments/reconcile`), PDF ticket generation (`pdf-lib` + `qrcode`), ticket recovery (`/api/tickets/recover`), on-ground QR scanning (`/api/scanner/verify`), and staff/admin operations (`/api/admin/*`).
+
+---
+
+## 🚀 Performance
+
+- **Static & Edge Delivery**: Static assets are served directly from `.open-next/assets` on Cloudflare's CDN; dynamic routes run on Workers.
+- **Load Test (`k6`)**:
+  - Target: `GET https://ignitia.yapranjal31.workers.dev/events`
+  - Profile: 30s ramp to 50 virtual users (VUs), 368 total requests
+  - Results: **98.91% success rate (364/368)**, `avg=1.74s`, `p(95)=2.63s`
+  - *Note*: ISR (`revalidate = 60`) was subsequently added to `src/app/events/page.tsx` and has not yet been re-benchmarked under `k6`.
+
+---
+
 ## 🔐 Security
 
-- **PII Encryption**: AES-256-GCM for sensitive registration data
-- **QR Tickets**: HMAC-SHA256 signed payloads, validated server-side
-- **Rate Limiting**: Per-IP limits on API routes
-- **Auth**: Supabase Auth with Row Level Security (RLS)
-- **Secrets**: Never committed — use Cloudflare Workers secrets / GitHub Secrets
+- **PII Encryption**: AES-256-GCM for sensitive registration data (`PII_ENCRYPTION_KEY`).
+- **QR Tickets**: HMAC-SHA256 signed payloads (`QR_HMAC_SECRET`), validated server-side.
+- **Payment Integrity**: Razorpay signature verification on `/api/verify-payment` and UUID validation on `/api/payments/reconcile`.
+- **Rate Limiting**: Per-IP limits on API routes (`src/lib/rate-limit.ts`).
+- **Auth & Access Control**: Supabase Auth with Row Level Security (RLS); admin and scanner endpoints enforce authentication.
+- **Secrets**: Never committed — managed via Cloudflare Workers secrets and GitHub Secrets.
+
+### Live Security Verification (`curl` against `https://ignitia.yapranjal31.workers.dev`)
+
+- Unauthenticated requests to `/api/admin/overview`, `/api/admin/events`, `/api/admin/tickets/revoke`, and `/api/scanner/verify` all returned **`401`**.
+- `/api/verify-payment` with an invalid signature returned **`400`**.
+- `/api/payments/reconcile` with an invalid UUID returned **`400`**.
+- `/api/tickets/recover` with an empty payload returned **`400`**.
+
+---
+
+## ✅ Verification & Test Results
+
+| Check | Command / Target | Result |
+|-------|------------------|--------|
+| TypeScript | `npx tsc --noEmit` | Passed (exit code 0) |
+| Production Build | `npm run build` | Passed (exit code 0, 39/39 routes) |
+| UI E2E Tests | `npx playwright test` (`tests/ui.spec.ts`) | 4/4 passed (public routes at 390px & 1280px, home navigation to `/events` & `/register`, `/staff/login` form) |
+| Security Checks | Live `curl` on `https://ignitia.yapranjal31.workers.dev` | 401 on unauthenticated admin/scanner routes; 400 on invalid payment signature, invalid UUID, and empty recovery payload |
+| Load Test | `k6` (`GET /events`, 30s ramp to 50 VUs, 368 reqs) | 98.91% success (364/368), `avg=1.74s`, `p(95)=2.63s` (pre-ISR) |
 
 ---
 

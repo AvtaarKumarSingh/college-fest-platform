@@ -206,7 +206,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 ```
 feat(registration): add multi-step registration wizard
 
-fix(payments): handle Hyperswitch webhook timeout
+fix(payments): handle Razorpay webhook timeout
 
 docs(readme): update deployment instructions
 
