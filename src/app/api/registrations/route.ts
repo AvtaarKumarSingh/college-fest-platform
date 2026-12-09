@@ -21,7 +21,7 @@ const registrationSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get('x-forwarded-for') ?? 'unknown';
+    const ip = req.headers.get('cf-connecting-ip') ?? 'unknown';
     const rl = checkRateLimit(`reg:${ip}`, 15, 60_000);
     if (!rl.allowed) {
       return NextResponse.json({ error: 'Too many requests. Please wait a minute.' }, { status: 429 });
@@ -81,18 +81,24 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Atomic capacity check & increment
-    const { data: hasSlot, error: capErr } = await supabase.rpc('increment_event_registration', {
-      p_event_id: data.eventId,
-    });
+    const isFree = event.fee_paise === 0;
 
-    if (capErr || !hasSlot) {
+    // 3. Capacity check: only increment immediately for free events; paid events increment on payment confirmation
+    if (isFree) {
+      const { data: hasSlot, error: capErr } = await supabase.rpc('increment_event_registration', {
+        p_event_id: data.eventId,
+      });
+
+      if (capErr || !hasSlot) {
+        return NextResponse.json({ error: 'Event is at full capacity' }, { status: 409 });
+      }
+    } else if (event.registered_count >= event.capacity) {
       return NextResponse.json({ error: 'Event is at full capacity' }, { status: 409 });
     }
 
     // 4. Create registration & encrypted PII
-    const isFree = event.fee_paise === 0;
     const registrationCode = `REG-${generateRandomToken(4).toUpperCase()}`;
+    const pendingExpiresAt = isFree ? null : new Date(Date.now() + 15 * 60 * 1000).toISOString();
 
     const { data: reg, error: regErr } = await supabase
       .from('registrations')
@@ -104,6 +110,7 @@ export async function POST(req: NextRequest) {
         team_name: data.teamName ?? null,
         team_size: data.teamSize,
         status: isFree ? 'confirmed' : 'pending_payment',
+        pending_expires_at: pendingExpiresAt,
       })
       .select('id, registration_code, status')
       .single();

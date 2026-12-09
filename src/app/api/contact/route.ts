@@ -11,7 +11,7 @@ const contactSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get('x-forwarded-for') ?? 'unknown';
+  const ip = req.headers.get('cf-connecting-ip') ?? 'unknown';
   if (!checkRateLimit(`contact:${ip}`, 5, 60_000).allowed) {
     return NextResponse.json({ error: 'Too many messages. Please wait.' }, { status: 429 });
   }

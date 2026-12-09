@@ -4,20 +4,41 @@ export interface SendTicketEmailInput {
   eventTitle: string;
   ticketNumber: string;
   registrationCode: string;
-  pdfBytes: Uint8Array;
+  downloadUrl?: string;
+  pdfBytes?: Uint8Array;
+}
+
+export function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 export async function sendTicketEmail(input: SendTicketEmailInput): Promise<{ sent: boolean; provider: string }> {
   const from = process.env.SMTP_FROM || process.env.SMTP_USER || 'noreply@fest.example.com';
   const subject = `Your Ticket for ${input.eventTitle} (#${input.ticketNumber})`;
+
+  const safeName = escapeHtml(input.participantName);
+  const safeTitle = escapeHtml(input.eventTitle);
+  const safeRegCode = escapeHtml(input.registrationCode);
+  const safeTicketNum = escapeHtml(input.ticketNumber);
+  const safeDownloadUrl = input.downloadUrl ? escapeHtml(input.downloadUrl) : null;
+
   const html = `
     <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; color: #18181b;">
       <h2 style="color: #e85926;">Ignitia 2026 — Registration Confirmed</h2>
-      <p>Hi ${input.participantName},</p>
-      <p>Your registration for <strong>${input.eventTitle}</strong> is confirmed.</p>
-      <p><strong>Registration ID:</strong> ${input.registrationCode}<br/>
-         <strong>Ticket Number:</strong> ${input.ticketNumber}</p>
-      <p>Your official PDF ticket with your unique entry QR code is attached to this email. Please present it at the venue.</p>
+      <p>Hi ${safeName},</p>
+      <p>Your registration for <strong>${safeTitle}</strong> is confirmed.</p>
+      <p><strong>Registration ID:</strong> ${safeRegCode}<br/>
+         <strong>Ticket Number:</strong> ${safeTicketNum}</p>
+      ${
+        safeDownloadUrl
+          ? `<p><a href="${safeDownloadUrl}" style="display: inline-block; padding: 10px 18px; background: #e85926; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">Download Your PDF Ticket</a></p>`
+          : `<p>Your official PDF ticket with your unique entry QR code is attached to this email. Please present it at the venue.</p>`
+      }
       <p style="font-size: 12px; color: #71717a;">Do not share your QR code with anyone. It is valid for single entry only.</p>
     </div>
   `;
@@ -25,10 +46,18 @@ export async function sendTicketEmail(input: SendTicketEmailInput): Promise<{ se
   // 1. HTTPS Email Relay (Cloudflare Workers compatible)
   const webhookUrl = process.env.EMAIL_HTTPS_WEBHOOK_URL;
   if (webhookUrl) {
-    const base64Pdf =
-      typeof Buffer !== 'undefined'
-        ? Buffer.from(input.pdfBytes).toString('base64')
-        : btoa(String.fromCharCode(...input.pdfBytes));
+    const attachments = input.pdfBytes
+      ? [
+          {
+            filename: `ticket-${input.ticketNumber}.pdf`,
+            content:
+              typeof Buffer !== 'undefined'
+                ? Buffer.from(input.pdfBytes).toString('base64')
+                : btoa(String.fromCharCode(...input.pdfBytes)),
+            contentType: 'application/pdf',
+          },
+        ]
+      : [];
 
     const res = await fetch(webhookUrl, {
       method: 'POST',
@@ -43,13 +72,7 @@ export async function sendTicketEmail(input: SendTicketEmailInput): Promise<{ se
         to: input.to,
         subject,
         html,
-        attachments: [
-          {
-            filename: `ticket-${input.ticketNumber}.pdf`,
-            content: base64Pdf,
-            contentType: 'application/pdf',
-          },
-        ],
+        ...(attachments.length > 0 ? { attachments } : {}),
       }),
     });
 

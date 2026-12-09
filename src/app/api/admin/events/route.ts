@@ -45,6 +45,7 @@ export async function POST(req: NextRequest) {
     if (err instanceof AuthError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
-    return NextResponse.json({ error: 'Failed to create event' }, { status: 500 });
+    console.error('[POST /api/admin/events]', err);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

@@ -13,7 +13,7 @@ const recoverSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get('x-forwarded-for') ?? 'unknown';
+    const ip = req.headers.get('cf-connecting-ip') ?? 'unknown';
     const rl = checkRateLimit(`recover:${ip}`, 5, 60_000);
     if (!rl.allowed) {
       return NextResponse.json({ error: 'Too many recovery attempts. Please wait.' }, { status: 429 });

@@ -62,6 +62,53 @@ export default function ParallaxHero({ active }: { active: boolean }) {
     };
   }, [canAnimate, active, visible, rawX, rawY]);
 
+  useEffect(() => {
+    if (canAnimate || reduced || !active || !visible || typeof window === "undefined") return;
+    const hero = ref.current;
+    if (!hero) return;
+
+    const onOrientation = (event: DeviceOrientationEvent) => {
+      if (event.gamma === null && event.beta === null) return;
+      const gx = Math.max(-24, Math.min(24, (event.gamma ?? 0) * 0.8));
+      const gy = Math.max(-16, Math.min(16, ((event.beta ?? 45) - 45) * 0.5));
+      rawX.set(gx);
+      rawY.set(gy);
+    };
+
+    const DeviceOrientation = window.DeviceOrientationEvent as unknown as {
+      requestPermission?: () => Promise<"granted" | "denied">;
+    } | undefined;
+
+    let listening = false;
+    const startListening = () => {
+      if (listening) return;
+      listening = true;
+      window.addEventListener("deviceorientation", onOrientation, { passive: true });
+    };
+
+    if (DeviceOrientation && typeof DeviceOrientation.requestPermission === "function") {
+      const requestOnTouch = () => {
+        DeviceOrientation.requestPermission?.()
+          .then((state) => { if (state === "granted") startListening(); })
+          .catch(() => {});
+      };
+      hero.addEventListener("touchstart", requestOnTouch, { once: true, passive: true });
+      return () => {
+        hero.removeEventListener("touchstart", requestOnTouch);
+        window.removeEventListener("deviceorientation", onOrientation);
+        rawX.set(0);
+        rawY.set(0);
+      };
+    }
+
+    startListening();
+    return () => {
+      window.removeEventListener("deviceorientation", onOrientation);
+      rawX.set(0);
+      rawY.set(0);
+    };
+  }, [canAnimate, reduced, active, visible, rawX, rawY]);
+
   const shared = { x, y, progress };
   return (
     <section ref={ref} className="carnival-hero hero-bg" aria-label="IGNITIA 2026, Carnival of Colors">

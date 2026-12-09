@@ -27,6 +27,9 @@ export async function createHyperswitchPayment(
   const baseUrl = process.env.HYPERSWITCH_BASE_URL || 'https://sandbox.hyperswitch.io';
 
   if (isStubMode(apiKey)) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('HYPERSWITCH_API_KEY is missing or placeholder in production');
+    }
     // shortcut: placeholder payment session until real Hyperswitch credentials are configured
     return {
       providerPaymentId: `stub_pay_${input.registrationId}`,
@@ -83,6 +86,9 @@ export async function fetchHyperswitchPaymentStatus(
   const baseUrl = process.env.HYPERSWITCH_BASE_URL || 'https://sandbox.hyperswitch.io';
 
   if (!apiKey || isStubMode(apiKey) || providerPaymentId.startsWith('stub_pay_')) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('HYPERSWITCH_API_KEY is missing or placeholder in production');
+    }
     return { status: 'succeeded', amount: 0, currency: 'INR' };
   }
 
